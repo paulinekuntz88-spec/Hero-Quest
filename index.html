@@ -323,6 +323,26 @@ nav{display:flex;overflow-x:auto;overflow-y:hidden;gap:6px;scroll-snap-type:x pr
 nav::-webkit-scrollbar{display:none}
 nav button{flex:0 0 auto!important;min-width:74px;scroll-snap-align:center;padding:8px 10px}
 nav::after{content:"";flex:0 0 6px}
+
+/* ===== V16 : MENU, RÉGLAGES, STRUCTURE ===== */
+#mbtn{position:fixed;top:10px;right:10px;z-index:60;width:44px;height:44px;border-radius:14px;padding:0;font-size:22px;align-items:center;justify-content:center;background:rgba(255,255,255,.85);color:#312e81;border:1px solid rgba(99,102,241,.3);box-shadow:0 6px 18px rgba(49,46,129,.3)}
+#mbtn em{position:absolute;top:-6px;right:-6px;background:#ef4444;color:#fff;border-radius:99px;font-style:normal;font-size:11px;min-width:20px;height:20px;line-height:20px;box-shadow:0 0 8px #ef4444}
+header{padding-right:64px}
+#sheet{position:fixed;inset:0;z-index:9800}
+#sheet .shbg{position:absolute;inset:0;background:rgba(15,23,42,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:flashout .01s}
+#sheet .shp{position:absolute;left:0;right:0;bottom:0;max-height:82vh;overflow-y:auto;background:rgba(255,255,255,.96);border-radius:26px 26px 0 0;padding:14px 14px 26px;box-shadow:0 -10px 40px rgba(0,0,0,.35);animation:sheetin .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes sheetin{from{transform:translateY(100%)}to{transform:none}}
+#sheet .shh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:#312e81;font-size:18px}
+.shr{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#f1f5f9;color:var(--ink);box-shadow:none;margin:6px 0;padding:14px;border-radius:16px;font-size:16px}
+.shr span{font-size:24px;width:32px;text-align:center}.shr em{margin-left:auto;background:#ef4444;color:#fff;border-radius:99px;font-style:normal;font-size:12px;padding:2px 8px}
+.slist{display:flex;flex-direction:column;gap:8px}
+.srow{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:rgba(255,255,255,.75);color:var(--ink);padding:14px;border-radius:18px;box-shadow:0 4px 14px rgba(79,70,229,.1);border:1px solid rgba(255,255,255,.9)}
+.srow .si{font-size:28px;width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#e0e7ff,#fce7f3);display:flex;align-items:center;justify-content:center;flex:none}
+.srow .st{flex:1;min-width:0}.srow .st b{display:block;font-size:16px}.srow .st small{display:block;color:var(--mute);font-weight:600;font-size:12px;margin-top:2px}.srow .sc{font-size:26px;color:var(--mute)}
+.backbar{display:flex;align-items:center;gap:12px;margin:6px 0 12px;font-size:17px;color:var(--h2)}
+.seg{display:flex;gap:6px;background:rgba(255,255,255,.55);padding:5px;border-radius:18px;margin:6px 0 12px;border:1px solid rgba(255,255,255,.9)}
+.seg button{flex:1;background:transparent;color:var(--ink);box-shadow:none;padding:10px 6px;font-size:14px}
+.seg button.on{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;box-shadow:0 4px 12px rgba(79,70,229,.35)}
 </style></head><body>
 <div class="toast" id="toast"></div><div id="flash"></div><button id="pxb" onclick="pxToggle()">🧸</button><div id="pxp"><div class="hd"><span class="hl"><span id="pxf" onclick="bearTap()"></span><b id="pxn"></b></span><span><span class="hb" onclick="pxVoice()">🗣️</span><span class="hb" onclick="pxRename()">✏️</span><span class="hb" id="pxs" onclick="pxTTS()">🔊</span><span class="hb" onclick="pxToggle()">✖</span></span></div><div id="pxm"></div><div id="pxq"></div><div id="pxi"><input id="pxt" placeholder="Écris ici..." onkeydown="if(event.keyCode===13)pxSend()"><button class="mic" id="pxmic" onclick="pxListen()">🎤</button><button class="g" onclick="pxSend()">➤</button></div></div><button id="vb" onclick="vpToggle()">🔊</button><div id="vp">🔊 Volume des sons<input type="range" id="vr" min="0" max="100" oninput="setVol(this.value)"><div id="vl" style="font-size:13px;margin-top:4px"></div></div>
 <div id="app"></div>
@@ -539,11 +559,6 @@ function toggleAuto(){const v=localStorage.getItem("lqauto")==="1"?"0":"1";local
 function autoRead(){if(localStorage.getItem("lqauto")==="1")setTimeout(readScreen,350)}
 function goParent(){pinScreen("role")}
 function goChild(){setRole("child")}
-function floatBtns(){let a=document.getElementById("fba");if(!a){a=document.createElement("div");a.id="fba";a.innerHTML='<button onclick="readScreen()" title="Lire à voix haute" aria-label="Lire à voix haute">📢</button><button onclick="stopSay()" title="Arrêter" aria-label="Arrêter la lecture">⏹️</button><button id="fbauto" onclick="toggleAuto()" title="Lecture automatique" aria-label="Lecture automatique">🔁</button><button id="fbm" onclick="msgOpen()" title="Messages" aria-label="Messages">💌</button><button id="fbh" onclick="goMenu()" title="Retour au menu" aria-label="Retour au menu">🏠</button><button onclick="manualUpdate()" title="Mise à jour" aria-label="Mise à jour">🔄</button>';document.body.appendChild(a)}
-  const hb=document.getElementById("fbh");if(hb)hb.style.display=(ROLE==="child"&&INSIDE)?"block":"none";const mb=document.getElementById("fbm");if(mb){const u=ROLE&&S?msgUnread():0;mb.innerHTML='💌'+(u?'<em>'+u+'</em>':'');mb.style.display=(!ROLE||(ROLE==="child"&&!INSIDE))?"none":"block"}const au=document.getElementById("fbauto");if(au)au.style.outline=localStorage.getItem("lqauto")==="1"?"3px solid #22c55e":"none";
-  let r=document.getElementById("fbr");if(!r){r=document.createElement("button");r.id="fbr";document.body.appendChild(r)}
-  const kid=!!localStorage.getItem("lq_kid"),hide=!ROLE||(ROLE==="child"&&!INSIDE&&false)||(kid&&S&&S.hidePB&&ROLE==="child");
-  r.style.display=hide?"none":"block";if(ROLE==="parent"){r.textContent="🧒 Côté enfant";r.onclick=goChild}else{r.textContent="🔐 Parents";r.onclick=goParent}}
 function togPB(){S.hidePB=!S.hidePB;save();render()}
 const tnAC=()=>{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();return AC};
 function tn(f1,f2,t,d,type,vol,filt){try{const A=tnAC(),o=A.createOscillator(),g=A.createGain(),s=A.currentTime+t;o.type=type||"sine";o.frequency.setValueAtTime(f1,s);if(f2!==f1)o.frequency.exponentialRampToValueAtTime(Math.max(20,f2),s+d);
@@ -1504,12 +1519,11 @@ function render(){
     nav=[["missions","🎯","Missions"],["avatar","🧑","Avatar"],["village","🏘️","Village"],["games","🎮","Jeux"],["shop","🛒","Boutique"]];
   }
   const cur=ROLE==="parent"?ptab:tab;
-  h+='</main><nav>'+nav.map(t=>'<button class="'+(cur===t[0]?"on":"")+'" onclick="'+(ROLE==="parent"?"pgo":"go")+'(\''+t[0]+'\')"><span>'+t[1]+'</span>'+t[2]+bdg(t[0])+'</button>').join("")+'</nav>';
+  h+='</main><nav>'+nav.map(t=>'<button class="'+(cur===t[0]?"on":"")+'" onclick="'+navClick(t[0])+'"><span>'+t[1]+'</span>'+t[2]+bdg(t[0])+'</button>').join("")+'</nav>';
   applySeason();applyTheme();applyBg();if(localStorage.getItem("lqmusic")!=="0"&&ROLE==="child")musicStart();else if(MUS.run&&ROLE!=="child")musicStop();
   const y=window.scrollY,pn=document.querySelector("nav"),ps=pn?pn.scrollLeft:0;$("#app").innerHTML=h;window.scrollTo(0,y);try{const nv=document.querySelector("nav");if(nv){nv.scrollLeft=ps;const ac=nv.querySelector("button.on");if(ac){const l=ac.offsetLeft,r=l+ac.offsetWidth;if(l<nv.scrollLeft+8||r>nv.scrollLeft+nv.clientWidth-8)nv.scrollTo({left:l-(nv.clientWidth-ac.offsetWidth)/2,behavior:"smooth"})}let dn=false,sx=0,sl=0;nv.onmousedown=e=>{dn=true;sx=e.pageX;sl=nv.scrollLeft};window.onmouseup=()=>dn=false;nv.onmousemove=e=>{if(dn){nv.scrollLeft=sl-(e.pageX-sx)}}}}catch(e){}
 }
 function go(t){if(t==="parents")return;tab=t;render();window.scrollTo(0,0)}
-function pgo(t){ptab=t;render();window.scrollTo(0,0)}
 function vMissions(){
   const d=today(),di=dayIdx(),dn=S.done[d]||[];
   const list=S.tasks.filter(t=>taskOn(t,di,d));
@@ -1559,7 +1573,7 @@ function refuse(pid){
 }
 function validateAll(){(S.pending||[]).slice().forEach(p=>validate(p.id))}
 function togVal(){S.needVal=!S.needVal;save();toast(S.needVal?"✅ Validation activée":"Validation désactivée")}
-function bdg(k){const a=(S.alerts||[]).length,p=(S.pending||[]).length+(S.cpend||[]).length;return((k==="parents"&&(a||p))||(k==="alerts"&&a)||(k==="valid"&&p))?" 🔴":""}
+function bdg(k){const a=(S.alerts||[]).length,p=(S.pending||[]).length+(S.cpend||[]).length;return((k==="parents"&&(a||p))||(k==="alerts"&&a)||(k==="valid"&&p)||(k==="msgs"&&msgUnread()))?" 🔴":""}
 function notify(t,b){
   try{if("Notification" in window&&Notification.permission==="granted"&&navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification(t,{body:b,icon:"icon-192.png",badge:"icon-192.png",vibrate:[200,100,200]}))}catch(e){}
   if(navigator.vibrate)navigator.vibrate([150,80,150]);toast(t)
@@ -1796,7 +1810,7 @@ function rdEnd(){const o=document.getElementById("rdo");if(!o||!RD)return;const 
 function rdLogHTML(){const L=S.rdlog||[];if(!L.length)return"";return '<h2>📖 Lectures récentes</h2><div class="card">'+L.slice(0,8).map(x=>'<div class="row" style="padding:4px 0"><div class="grow sub">'+fd(x.d)+' · « '+esc(x.t)+' »</div><b>'+x.ok+'/5 · '+x.m+' min</b></div>').join("")+'</div>'}
 function readCard(){const n=Object.values(S.rd||{}).filter(x=>x.done).length;return '<div class="card row"><div class="emo">📚</div><div class="grow"><div class="title">Bibliothèque</div><div class="sub">Lis une histoire, réponds au questionnaire et gagne des Robux · '+n+'/'+BOOKS.length+' livres lus<br>'+rdLvl(S.rdxp).e+' Lecteur niveau '+(rdLvl(S.rdxp).l+1)+'/300 · '+rdLvl(S.rdxp).n+'</div></div><button class="g" onclick="readOpen()">Lire</button></div>'}
 
-const APP_V="2026-12-22.16";
+const APP_V="2026-12-22.17";
 function forceUpdate(){try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));if(window.caches)caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)))}catch(e){}setTimeout(()=>{const u=location.href.split("#")[0].split("?")[0]+"?v="+Date.now()+(location.hash||"");location.replace(u)},600)}
 function checkUpdate(){try{fetch(location.href.split("#")[0].split("?")[0]+"?c="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V="([^"]+)"/);if(m&&m[1]!==APP_V){if(autoUpdOn()&&!sessionStorage.getItem("lq_upd")){sessionStorage.setItem("lq_upd","1");forceUpdate()}else{const b=document.createElement("div");b.style.cssText="position:fixed;top:0;left:0;right:0;z-index:99999;background:#f59e0b;color:#111;padding:10px;text-align:center;font-weight:800";b.innerHTML="🔄 Une nouvelle version est disponible ! <button onclick='forceUpdate()' style='margin-left:8px'>Mettre à jour</button>";document.body.appendChild(b)}}}).catch(()=>{})}catch(e){}}
 /* ===== THÈMES ===== */
@@ -1885,6 +1899,36 @@ function ambianceCard(){const m=localStorage.getItem("lqmusic")!=="0",ms=localSt
   const chip=(on,fn,txt)=>'<button class="'+(on?"g":"l")+'" style="padding:8px 12px" onclick="'+fn+'">'+txt+'</button>';
   return themeCard()+'<div class="card"><div class="title">🌌 Fond d\'écran</div><div class="chips" style="margin-top:8px">'+[["orbes","✨ Orbes"],["etoiles","🌟 Étoiles"],["ville","🌆 Ville"],["vagues","🌊 Vagues"],["uni","⬜ Uni"]].map(x=>chip(bg===x[0],"setBg(\'"+x[0]+"\')",x[1])).join("")+'</div></div><div class="card"><div class="title">🎵 Musique d\'ambiance</div><div class="sub" style="margin:6px 0">Une musique douce créée par l\'appli, côté enfant uniquement.</div><div class="chips">'+chip(m,"togMusic()",m?"🎵 Activée":"🔇 Désactivée")+'</div><div class="chips">'+[["auto","🪄 Auto"],["cosmos","🌌 Cosmos"],["zen","🧘 Zen"],["aventure","🗺️ Aventure"],["jeu","🎮 Jeu"],["nuit","🌙 Nuit"]].map(x=>chip(ms===x[0],"setMStyle(\'"+x[0]+"\')",x[1])).join("")+'</div><div class="sub" style="margin-top:8px">Volume de la musique</div><input type="range" min="0" max="1" step=".05" value="'+musicVol()+'" oninput="setMVol(this.value)"></div><div class="card"><div class="title">🔤 Taille du texte</div><div class="chips" style="margin-top:8px">'+[["0.9","A−"],["1","A"],["1.1","A+"],["1.2","A++"]].map(x=>chip(z===x[0],"setZoom(\'"+x[0]+"\')",x[1])).join("")+'</div></div>'}
 function banner(t){const B={missions:["🎯","Mes missions","Réussis-les toutes aujourd\'hui !","#6366f1,#ec4899"],avatar:["🧑‍🎨","Mon personnage","Crée un look unique","#8b5cf6,#06b6d4"],village:["🏘️","Mon village","Fais grandir ta ville","#16a34a,#06b6d4"],games:["🎮","Zone de jeux","Entraîne-toi et gagne des Robux","#0ea5e9,#6366f1"],shop:["🛒","Boutique","Dépense tes Robux malin","#f59e0b,#ef4444"]}[t];if(!B)return"";return '<div class="banner" style="--bg1:'+B[3].split(",")[0]+';--bg2:'+B[3].split(",")[1]+'"><div class="bi">'+B[0]+'</div><div><b>'+B[1]+'</b><span>'+B[2]+'</span></div><i class="bd1"></i><i class="bd2"></i></div>'}
+
+/* ===== NAVIGATION PROPRE V16 ===== */
+let psub=null,ptsub="tasks";
+const SG=[["profil","👤","Profil et messagerie","Prénom, anniversaire, signature des messages",/Prénom|Profil|Messagerie/],["notif","🔔","Notifications","ntfy sur ton téléphone et sur la tablette, validation des missions",/Validation|Notifications/],["periodes","📅","Périodes","École, vacances, week-end",/Périodes/],["apparence","🎨","Apparence, fond et musique","Thèmes, fond d'écran, musique, taille du texte",/Thème|Fond d|Musique d|Taille du texte/],["voix","🗣️","Voix du nounours","Choix de la voix et de la vitesse",/Voix/],["appareils","📲","Appareils et liens","Installation, tablette de l'enfant, bouton parent",/Code famille|Installer|Tablette de l|Bouton parent|Changer le rôle/],["securite","🔐","Sécurité et sauvegarde","Code secret, sauvegarde, confidentialité",/Code secret|Sauvegarde|Confidentialité|Changer de f/],["maj","🔄","Mise à jour","Version de l'application",/Mise à jour de l|Version inst/]];
+function sgGroups(){const h=pMore0(),parts=h.split('<div class="card');parts.shift();const bk=SG.map(()=>"");parts.forEach(p=>{const t=p.replace(/<[^>]+>/g," ");let k=SG.findIndex(g=>g[4].test(t));if(k<0)k=SG.length-1;bk[k]+='<div class="card'+p});return bk}
+function pMore(){const bk=sgGroups();
+  if(psub){const k=SG.findIndex(g=>g[0]===psub);if(k<0){psub=null}else return '<div class="backbar"><button class="l" onclick="psub=null;render()">← Réglages</button><b>'+SG[k][1]+' '+SG[k][2]+'</b></div>'+bk[k]}
+  return '<h2>⚙️ Réglages</h2><div class="slist">'+SG.map((g,i)=>bk[i]?'<button class="srow" onclick="psub=\''+g[0]+'\';render();window.scrollTo(0,0)"><span class="si">'+g[1]+'</span><span class="st"><b>'+g[2]+'</b><small>'+g[3]+'</small></span><span class="sc">›</span></button>':"").join("")+'</div><div class="sub center" style="margin-top:12px">Hero Quest · version '+APP_V+'</div>'}
+function segHTML(){return '<div class="seg"><button class="'+(ptsub==="tasks"?"on":"")+'" onclick="ptsub=\'tasks\';render()">📋 Tâches et défis</button><button class="'+(ptsub==="gifts"?"on":"")+'" onclick="ptsub=\'gifts\';render()">🎁 Cadeaux et Robux</button></div>'}
+function pgo(t){if(t==="gifts"){ptab="tasks";ptsub="gifts"}else{ptab=t;if(t==="tasks")ptsub="tasks";if(t==="more")psub=null}render();window.scrollTo(0,0)}
+function vParentArea(){
+  if(ptab==="valid")return pValid();
+  if(ptab==="tasks")return segHTML()+(ptsub==="gifts"?pGifts():pTasks());
+  if(ptab==="alerts")return '<div class="backbar"><button class="l" onclick="pgo(\'dash\')">← Suivi</button><b>🚨 Alertes</b></div>'+alertsHTML();
+  if(ptab==="more")return pMore();
+  const al=(S.alerts||[]).length;
+  return '<h2>📊 Suivi de '+esc(N())+'</h2>'+(al?'<button class="o" style="width:100%;margin-bottom:10px" onclick="pgo(\'alerts\')">🚨 '+al+' alerte'+(al>1?'s':'')+' à lire</button>':'')+dashHTML()+det("ph","📜 Historique récent",histHTML(),0)}
+const PT=[["dash","📊","Suivi"],["valid","✅","Valider"],["tasks","📋","Organiser"],["msgs","💌","Messages"],["more","⚙️","Réglages"]];
+function navClick(t){if(ROLE==="parent"){return t==="msgs"?"msgOpen()":"pgo('"+t+"')"}return "go('"+t+"')"}
+function sheetClose(){const s=document.getElementById("sheet");if(s)s.remove()}
+function sheetRow(ic,tx,fn,badge){return '<button class="shr" onclick="sheetClose();'+fn+'"><span>'+ic+'</span>'+tx+(badge?'<em>'+badge+'</em>':'')+'</button>'}
+function sheetOpen(){sheetClose();const u=msgUnread(),au=localStorage.getItem("lqauto")==="1",mu=localStorage.getItem("lqmusic")!=="0";let r="";
+  r+=sheetRow("💌","Messages","msgOpen()",u||"");
+  r+=sheetRow("📢","Lire l'écran à voix haute","readScreen()")+sheetRow("⏹️","Arrêter la lecture","stopSay()")+sheetRow("🔁","Lecture automatique : "+(au?"activée":"désactivée"),"toggleAuto()");
+  if(ROLE==="child"){r+=sheetRow("🎵","Musique : "+(mu?"activée":"coupée"),"togMusic()");if(INSIDE)r+=sheetRow("🏠","Retour à l'accueil","goMenu()");r+=sheetRow("🔐","Espace parents","goParent()")}
+  else r+=sheetRow("🧒","Voir le côté enfant","goChild()")+sheetRow("⚙️","Réglages","pgo('more')");
+  r+=sheetRow("🔄","Vérifier la mise à jour","manualUpdate()");
+  const d=document.createElement("div");d.id="sheet";d.innerHTML='<div class="shbg" onclick="sheetClose()"></div><div class="shp"><div class="shh"><b>Menu</b><button class="l" onclick="sheetClose()">✖</button></div>'+r+'</div>';document.body.appendChild(d)}
+function floatBtns(){["fba","fbr","fbm"].forEach(id=>{const e=document.getElementById(id);if(e)e.remove()});let b=document.getElementById("mbtn");if(!b){b=document.createElement("button");b.id="mbtn";b.setAttribute("aria-label","Menu");b.onclick=sheetOpen;document.body.appendChild(b)}
+  const hide=!ROLE||(ROLE==="parent"&&!parentOK)||(localStorage.getItem("lq_kid")&&S&&S.hidePB&&ROLE==="child"&&false);const u=(S&&ROLE)?msgUnread():0;b.style.display=hide?"none":"flex";b.innerHTML='☰'+(u?'<em>'+u+'</em>':'')}
 function pValid(){const c=S.cpend||[];if(!(S.pending||[]).length&&c.length)return cHTML();return cHTML()+pValid0()}
 function pValid0(){
   const p=S.pending||[];let h='<h2>✅ Missions à valider</h2>';
@@ -2296,18 +2340,9 @@ function buy(id){
   inc("buys");wc().buys=(wc().buys||0)+1;pushParent("🛍️ Cadeau acheté","{n} a acheté : "+g.name+" ("+g.price+" Robux). À lui remettre !",5);S.robux-=g.price;S.history.unshift({id:uid(),type:"buy",date:today(),time:nowD().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),name:g.name,emoji:"🎁",amount:g.price});save();overlay("buy","🎁","CADEAU DÉBLOQUÉ !","Tu as obtenu : "+esc(g.name)+" 🎉<br>Montre cet écran à tes parents !",["🎁","🎉","💎","✨"],"win");
 }
 let nd=[0,1,2,3,4,5,6];
-const PT=[["dash","📊","Suivi"],["valid","✅","Valider"],["tasks","📋","Tâches"],["gifts","🎁","Cadeaux"],["alerts","🚨","Alertes"],["more","⚙️","Réglages"]];
 function vParents(){
   if(!parentOK)return '<h2>Espace parents</h2><div class="card center"><p class="sub">Entre le code secret</p><input id="pc" type="password" inputmode="numeric" maxlength="4" placeholder="Code"><button class="g" onclick="checkP()">Entrer</button></div>';
   return '<div class="chips" style="margin-top:10px">'+PT.map(t=>'<button class="'+(ptab===t[0]?"p":"l")+'" onclick="pgo(\''+t[0]+'\')">'+t[1]+' '+t[2]+bdg(t[0])+'</button>').join("")+'</div>'+vParentArea()
-}
-function vParentArea(){
-  if(ptab==="valid")return pValid();
-  if(ptab==="tasks")return pTasks();
-  if(ptab==="gifts")return pGifts();
-  if(ptab==="alerts")return alertsHTML();
-  if(ptab==="more")return pMore();
-  return '<h2>📊 Suivi de '+esc(N())+'</h2>'+dashHTML()+det("ph","📜 Historique récent",histHTML(),0)
 }
 const PLAN=[["Faire son lit","🛏️",1,[0,1,2,3,4,5,6],[]],["Ranger sa chambre","🧹",1,[0,1,2,3,4,5,6],[]],["Se brosser les dents (matin)","🪥",1,[0,1,2,3,4,5,6],[]],["Faire ses devoirs","📚",3,[0,1,2,3,4],["e"]],["Préparer son cartable","🎒",1,[0,1,2,3,4],["e"]],["Ranger son linge","👕",1,[0,1,2,3,4,5,6],[]],["Aider à sortir les chiens","🐕",2,[0,1,2,3,4,5,6],[]],["Aider à préparer à manger","🍽️",2,[0,1,2,3,4,5,6],[]],["Aider au ménage","🧽",2,[0,1,2,3,4,5,6],[]],["Prendre sa douche","🚿",1,[0,1,2,3,4,5,6],[]],["Se brosser les dents (soir)","🪥",1,[0,1,2,3,4,5,6],[]],["Lire 20 minutes","📖",2,[0,1,2,3,4,5,6],["v"]],["Activité créative (dessin, bricolage…)","🎨",2,[0,2,4],["v"]],["Sortir prendre l'air","🚴",2,[0,1,2,3,4,5,6],["v","w"]],["Grand rangement de la chambre","🧺",5,[5],["w"]],["Préparer ses affaires pour lundi","🎒",3,[6],["w"]],["Réviser 15 minutes","✏️",2,[0,1,2,3,4],["v"]]];
 function addPlan(){const have=S.tasks.map(t=>t.name.toLowerCase());let c=0;PLAN.forEach(p=>{if(have.includes(p[0].toLowerCase()))return;S.tasks.push({id:uid(),name:p[0],emoji:p[1],reward:p[2],days:p[3].slice(),per:(p[4]||[]).slice(),created:today()});c++});save();toast(c?c+" tâches ajoutées ✅":"Déjà toutes ajoutées")}
@@ -2328,7 +2363,6 @@ function histHTML(){
   S.history.slice(0,60).forEach(x=>{h+='<div class="card row"><div class="emo">'+esc(x.emoji||"✅")+'</div><div class="grow"><div class="title">'+esc(x.name)+'</div><div class="sub">'+(x.type==="penalty"?"Perdu · −"+x.amount+" XP":(x.type==="buy"?"Acheté · −":x.type==="bonus"?"Bonus · +":"Validée · +")+x.amount+" Robux")+' · '+x.date.split("-").reverse().join("/")+' '+(x.time||"")+'</div></div>'+(x.type==="task"?'<button class="o" onclick="undo(\''+x.id+'\')">Annuler</button>':'')+'</div>'});
   return h
 }
-function pMore(){const h=pMore0();const parts=h.split('<div class="card');const head=parts.shift();const G=[["👤 Profil",/Prénom|Profil|Messagerie/],["🎨 Apparence",/Thème|Fond d|Musique d|Taille du texte/],["🔄 Mise à jour",/Mise à jour de l|Version inst/],["✅ Missions et notifications",/Validation|Notifications/],["📅 Périodes",/Périodes/],["📲 Appareils",/Code famille|Installer|Tablette de l|Changer le rôle/],["🗣️ Voix",/Voix/],["🔐 Sécurité et sauvegarde",/Code secret|Sauvegarde|Confidentialité|Changer de f/]];const bk=G.map(()=>"");parts.forEach(p=>{const t=p.replace(/<[^>]+>/g," ");let k=G.findIndex(g=>g[1].test(t));if(k<0)k=G.length-1;bk[k]+='<div class="card'+p});return head+G.map((g,i)=>bk[i]?det("pm"+i,g[0],bk[i],i===0?1:0):"").join("")}
 
 function pMore0(){
   window._pm=1;
