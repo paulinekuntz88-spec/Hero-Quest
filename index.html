@@ -318,6 +318,11 @@ body.bgdark main>h2,body.bgdark main>.center{color:#e0e7ff}
 .banner .bi{font-size:44px;animation:floaty 3s ease-in-out infinite;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
 .banner .bd1,.banner .bd2{position:absolute;border-radius:50%;background:rgba(255,255,255,.18);animation:floaty 5s ease-in-out infinite}
 .banner .bd1{width:90px;height:90px;right:-20px;top:-30px}.banner .bd2{width:50px;height:50px;right:60px;bottom:-22px;animation-delay:-2s}
+
+nav{display:flex;overflow-x:auto;overflow-y:hidden;gap:6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x;cursor:grab}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto!important;min-width:74px;scroll-snap-align:center;padding:8px 10px}
+nav::after{content:"";flex:0 0 6px}
 </style></head><body>
 <div class="toast" id="toast"></div><div id="flash"></div><button id="pxb" onclick="pxToggle()">🧸</button><div id="pxp"><div class="hd"><span class="hl"><span id="pxf" onclick="bearTap()"></span><b id="pxn"></b></span><span><span class="hb" onclick="pxVoice()">🗣️</span><span class="hb" onclick="pxRename()">✏️</span><span class="hb" id="pxs" onclick="pxTTS()">🔊</span><span class="hb" onclick="pxToggle()">✖</span></span></div><div id="pxm"></div><div id="pxq"></div><div id="pxi"><input id="pxt" placeholder="Écris ici..." onkeydown="if(event.keyCode===13)pxSend()"><button class="mic" id="pxmic" onclick="pxListen()">🎤</button><button class="g" onclick="pxSend()">➤</button></div></div><button id="vb" onclick="vpToggle()">🔊</button><div id="vp">🔊 Volume des sons<input type="range" id="vr" min="0" max="100" oninput="setVol(this.value)"><div id="vl" style="font-size:13px;margin-top:4px"></div></div>
 <div id="app"></div>
@@ -1501,7 +1506,7 @@ function render(){
   const cur=ROLE==="parent"?ptab:tab;
   h+='</main><nav>'+nav.map(t=>'<button class="'+(cur===t[0]?"on":"")+'" onclick="'+(ROLE==="parent"?"pgo":"go")+'(\''+t[0]+'\')"><span>'+t[1]+'</span>'+t[2]+bdg(t[0])+'</button>').join("")+'</nav>';
   applySeason();applyTheme();applyBg();if(localStorage.getItem("lqmusic")!=="0"&&ROLE==="child")musicStart();else if(MUS.run&&ROLE!=="child")musicStop();
-  const y=window.scrollY;$("#app").innerHTML=h;window.scrollTo(0,y);
+  const y=window.scrollY,pn=document.querySelector("nav"),ps=pn?pn.scrollLeft:0;$("#app").innerHTML=h;window.scrollTo(0,y);try{const nv=document.querySelector("nav");if(nv){nv.scrollLeft=ps;const ac=nv.querySelector("button.on");if(ac){const l=ac.offsetLeft,r=l+ac.offsetWidth;if(l<nv.scrollLeft+8||r>nv.scrollLeft+nv.clientWidth-8)nv.scrollTo({left:l-(nv.clientWidth-ac.offsetWidth)/2,behavior:"smooth"})}let dn=false,sx=0,sl=0;nv.onmousedown=e=>{dn=true;sx=e.pageX;sl=nv.scrollLeft};window.onmouseup=()=>dn=false;nv.onmousemove=e=>{if(dn){nv.scrollLeft=sl-(e.pageX-sx)}}}}catch(e){}
 }
 function go(t){if(t==="parents")return;tab=t;render();window.scrollTo(0,0)}
 function pgo(t){ptab=t;render();window.scrollTo(0,0)}
@@ -1791,7 +1796,7 @@ function rdEnd(){const o=document.getElementById("rdo");if(!o||!RD)return;const 
 function rdLogHTML(){const L=S.rdlog||[];if(!L.length)return"";return '<h2>📖 Lectures récentes</h2><div class="card">'+L.slice(0,8).map(x=>'<div class="row" style="padding:4px 0"><div class="grow sub">'+fd(x.d)+' · « '+esc(x.t)+' »</div><b>'+x.ok+'/5 · '+x.m+' min</b></div>').join("")+'</div>'}
 function readCard(){const n=Object.values(S.rd||{}).filter(x=>x.done).length;return '<div class="card row"><div class="emo">📚</div><div class="grow"><div class="title">Bibliothèque</div><div class="sub">Lis une histoire, réponds au questionnaire et gagne des Robux · '+n+'/'+BOOKS.length+' livres lus<br>'+rdLvl(S.rdxp).e+' Lecteur niveau '+(rdLvl(S.rdxp).l+1)+'/300 · '+rdLvl(S.rdxp).n+'</div></div><button class="g" onclick="readOpen()">Lire</button></div>'}
 
-const APP_V="2026-12-22.15";
+const APP_V="2026-12-22.16";
 function forceUpdate(){try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));if(window.caches)caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)))}catch(e){}setTimeout(()=>{const u=location.href.split("#")[0].split("?")[0]+"?v="+Date.now()+(location.hash||"");location.replace(u)},600)}
 function checkUpdate(){try{fetch(location.href.split("#")[0].split("?")[0]+"?c="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V="([^"]+)"/);if(m&&m[1]!==APP_V){if(autoUpdOn()&&!sessionStorage.getItem("lq_upd")){sessionStorage.setItem("lq_upd","1");forceUpdate()}else{const b=document.createElement("div");b.style.cssText="position:fixed;top:0;left:0;right:0;z-index:99999;background:#f59e0b;color:#111;padding:10px;text-align:center;font-weight:800";b.innerHTML="🔄 Une nouvelle version est disponible ! <button onclick='forceUpdate()' style='margin-left:8px'>Mettre à jour</button>";document.body.appendChild(b)}}}).catch(()=>{})}catch(e){}}
 /* ===== THÈMES ===== */
