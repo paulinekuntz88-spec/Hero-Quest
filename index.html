@@ -280,6 +280,44 @@ body::before{animation:aurorashift 24s ease-in-out infinite alternate;background
 .card .title{transition:letter-spacing .3s}.card:active .title{letter-spacing:.03em}
 nav{animation:navin .7s cubic-bezier(.2,.8,.2,1) both}@keyframes navin{from{transform:translateY(120%)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.spk,.flashfx,.shockfx,body::before,.hero2 .pill,.ring .rfg,nav{animation:none!important}}
+
+/* ===== FOND V15 ===== */
+body::before{display:none!important;content:none!important}
+html{zoom:var(--zoom,1)}
+:root{--o1:#818cf8;--o2:#f472b6;--o3:#22d3ee}
+body[data-g=f]{--o1:#f472b6;--o2:#a78bfa;--o3:#fb7185}
+body[data-g=m]{--o1:#60a5fa;--o2:#34d399;--o3:#22d3ee}
+body[data-t=aurore]{--o1:#a78bfa;--o2:#22d3ee;--o3:#f0abfc}
+body[data-t=ocean]{--o1:#38bdf8;--o2:#2dd4bf;--o3:#818cf8}
+body[data-t=foret]{--o1:#4ade80;--o2:#a3e635;--o3:#2dd4bf}
+body[data-t=soleil]{--o1:#fb923c;--o2:#fde047;--o3:#f472b6}
+body[data-t=galaxie]{--o1:#7c3aed;--o2:#2563eb;--o3:#db2777}
+body[data-t=bonbon]{--o1:#f472b6;--o2:#fb7185;--o3:#c084fc}
+body[data-t=neige]{--o1:#93c5fd;--o2:#cbd5e1;--o3:#a5f3fc}
+body[data-t=volcan]{--o1:#ef4444;--o2:#f97316;--o3:#facc15}
+#bg{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+#bg .ob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+#bg .o1{width:70vmax;height:70vmax;left:-22vmax;top:-28vmax;background:var(--o1);animation:drift1 26s ease-in-out infinite alternate}
+#bg .o2{width:62vmax;height:62vmax;right:-24vmax;top:20vh;background:var(--o2);animation:drift2 31s ease-in-out infinite alternate}
+#bg .o3{width:56vmax;height:56vmax;left:10vw;bottom:-30vmax;background:var(--o3);animation:drift3 29s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(22vmax,14vmax) scale(1.18)}}
+@keyframes drift2{to{transform:translate(-20vmax,-10vmax) scale(1.12)}}
+@keyframes drift3{to{transform:translate(14vmax,-18vmax) scale(1.2)}}
+#bg.bg-uni .ob{display:none}
+#bg.bg-etoiles{background:linear-gradient(180deg,#070b22,#17104f 60%,#2b1a6b)}
+#bg.bg-etoiles .ob{opacity:.35}
+#bg.bg-etoiles::after{content:"";position:absolute;inset:0;background-image:radial-gradient(1.6px 1.6px at 12% 18%,#fff,transparent),radial-gradient(1.2px 1.2px at 32% 62%,#fde68a,transparent),radial-gradient(1.8px 1.8px at 58% 28%,#fff,transparent),radial-gradient(1.2px 1.2px at 78% 74%,#bae6fd,transparent),radial-gradient(1.4px 1.4px at 90% 12%,#fff,transparent),radial-gradient(1px 1px at 44% 88%,#fff,transparent),radial-gradient(1.4px 1.4px at 68% 50%,#fbcfe8,transparent);background-size:340px 340px;animation:twinkle 5s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.55}to{opacity:1}}
+#bg .sky,#bg .wav{position:absolute;left:0;bottom:0;width:100%;height:30vh}
+#bg .wl{animation:blinkw 5s steps(2,end) infinite}
+@keyframes blinkw{0%,40%{opacity:1}50%,90%{opacity:.15}100%{opacity:1}}
+body.bgdark{--h2:#c7d2fe;--ink:#1f2a44}
+body.bgdark main>h2,body.bgdark main>.center{color:#e0e7ff}
+.banner{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:24px;margin:8px 0 12px;color:#fff;background:linear-gradient(120deg,var(--bg1),var(--bg2));box-shadow:0 10px 26px rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,255,255,.3)}
+.banner b{display:block;font-size:20px;letter-spacing:.04em;text-shadow:0 2px 6px rgba(0,0,0,.25)}.banner span{font-size:13px;opacity:.95}
+.banner .bi{font-size:44px;animation:floaty 3s ease-in-out infinite;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
+.banner .bd1,.banner .bd2{position:absolute;border-radius:50%;background:rgba(255,255,255,.18);animation:floaty 5s ease-in-out infinite}
+.banner .bd1{width:90px;height:90px;right:-20px;top:-30px}.banner .bd2{width:50px;height:50px;right:60px;bottom:-22px;animation-delay:-2s}
 </style></head><body>
 <div class="toast" id="toast"></div><div id="flash"></div><button id="pxb" onclick="pxToggle()">🧸</button><div id="pxp"><div class="hd"><span class="hl"><span id="pxf" onclick="bearTap()"></span><b id="pxn"></b></span><span><span class="hb" onclick="pxVoice()">🗣️</span><span class="hb" onclick="pxRename()">✏️</span><span class="hb" id="pxs" onclick="pxTTS()">🔊</span><span class="hb" onclick="pxToggle()">✖</span></span></div><div id="pxm"></div><div id="pxq"></div><div id="pxi"><input id="pxt" placeholder="Écris ici..." onkeydown="if(event.keyCode===13)pxSend()"><button class="mic" id="pxmic" onclick="pxListen()">🎤</button><button class="g" onclick="pxSend()">➤</button></div></div><button id="vb" onclick="vpToggle()">🔊</button><div id="vp">🔊 Volume des sons<input type="range" id="vr" min="0" max="100" oninput="setVol(this.value)"><div id="vl" style="font-size:13px;margin-top:4px"></div></div>
 <div id="app"></div>
@@ -1452,6 +1490,7 @@ function render(){
   let nav;
   if(ROLE==="parent"){h+=(ptab==="dash"?qTilesP():"")+vParentArea();nav=PT.map(t=>[t[0],t[1],t[2]]);}
   else{
+    if(ROLE==="child")h+=banner(tab);
     if(tab==="missions")h+=qTiles()+vMissions();
     if(tab==="avatar")h+=vAvatar();
     if(tab==="shop")h+=vShop();
@@ -1461,7 +1500,7 @@ function render(){
   }
   const cur=ROLE==="parent"?ptab:tab;
   h+='</main><nav>'+nav.map(t=>'<button class="'+(cur===t[0]?"on":"")+'" onclick="'+(ROLE==="parent"?"pgo":"go")+'(\''+t[0]+'\')"><span>'+t[1]+'</span>'+t[2]+bdg(t[0])+'</button>').join("")+'</nav>';
-  applySeason();applyTheme();
+  applySeason();applyTheme();applyBg();if(localStorage.getItem("lqmusic")!=="0"&&ROLE==="child")musicStart();else if(MUS.run&&ROLE!=="child")musicStop();
   const y=window.scrollY;$("#app").innerHTML=h;window.scrollTo(0,y);
 }
 function go(t){if(t==="parents")return;tab=t;render();window.scrollTo(0,0)}
@@ -1752,7 +1791,7 @@ function rdEnd(){const o=document.getElementById("rdo");if(!o||!RD)return;const 
 function rdLogHTML(){const L=S.rdlog||[];if(!L.length)return"";return '<h2>📖 Lectures récentes</h2><div class="card">'+L.slice(0,8).map(x=>'<div class="row" style="padding:4px 0"><div class="grow sub">'+fd(x.d)+' · « '+esc(x.t)+' »</div><b>'+x.ok+'/5 · '+x.m+' min</b></div>').join("")+'</div>'}
 function readCard(){const n=Object.values(S.rd||{}).filter(x=>x.done).length;return '<div class="card row"><div class="emo">📚</div><div class="grow"><div class="title">Bibliothèque</div><div class="sub">Lis une histoire, réponds au questionnaire et gagne des Robux · '+n+'/'+BOOKS.length+' livres lus<br>'+rdLvl(S.rdxp).e+' Lecteur niveau '+(rdLvl(S.rdxp).l+1)+'/300 · '+rdLvl(S.rdxp).n+'</div></div><button class="g" onclick="readOpen()">Lire</button></div>'}
 
-const APP_V="2026-12-22.14";
+const APP_V="2026-12-22.15";
 function forceUpdate(){try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));if(window.caches)caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)))}catch(e){}setTimeout(()=>{const u=location.href.split("#")[0].split("?")[0]+"?v="+Date.now()+(location.hash||"");location.replace(u)},600)}
 function checkUpdate(){try{fetch(location.href.split("#")[0].split("?")[0]+"?c="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{const m=t.match(/const APP_V="([^"]+)"/);if(m&&m[1]!==APP_V){if(autoUpdOn()&&!sessionStorage.getItem("lq_upd")){sessionStorage.setItem("lq_upd","1");forceUpdate()}else{const b=document.createElement("div");b.style.cssText="position:fixed;top:0;left:0;right:0;z-index:99999;background:#f59e0b;color:#111;padding:10px;text-align:center;font-weight:800";b.innerHTML="🔄 Une nouvelle version est disponible ! <button onclick='forceUpdate()' style='margin-left:8px'>Mettre à jour</button>";document.body.appendChild(b)}}}).catch(()=>{})}catch(e){}}
 /* ===== THÈMES ===== */
@@ -1803,6 +1842,44 @@ function avRender(){const o=document.getElementById("avo");if(!o)return;const a=
    +'<div class="card" style="background:rgba(255,255,255,.14)">'+col2("skin",SKIN,"🧑 Peau")+txt("hs","💇 Coupe de cheveux",HSE)+col2("hair",HAIR,"🎨 Couleur des cheveux")+col2("ey",EYEC,"👁️ Couleur des yeux")+txt("fa","👓 Lunettes et visage",FAE)+col2("shirt",SHIRT,"👕 T-shirt")
    +'<div class="chips" style="justify-content:center;margin-top:10px"><button class="l" onclick="setAvE(\'fa\',0)">🚫 Sans lunettes</button><button class="l" onclick="avReset()">♻️ Enlever les objets</button></div></div>'
    +'<div style="display:flex;gap:8px;margin:10px 0 24px"><button class="g" style="flex:2" onclick="avClose()">✅ Terminé</button><button class="p" style="flex:1" onclick="avClose();go(\'shop\')">🛒 Boutique</button></div></div>'}
+
+/* ===== FOND, MUSIQUE, OPTIONS ===== */
+function skylineSVG(){let s=9,r=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296},o='<svg class="sky" viewBox="0 0 1000 200" preserveAspectRatio="none"><defs><linearGradient id="skg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--o2)" stop-opacity=".55"/><stop offset="1" stop-color="var(--o1)" stop-opacity=".9"/></linearGradient></defs>';
+  for(let L=0;L<2;L++){let x=-10;while(x<1010){const w=24+r()*46,h=(L?40:20)+r()*(L?90:70);o+='<rect x="'+x+'" y="'+(200-h)+'" width="'+w+'" height="'+h+'" fill="'+(L?"url(#skg)":"var(--o3)")+'" opacity="'+(L?.85:.35)+'"/>';if(L&&h>60){for(let k=0;k<4;k++)o+='<rect class="wl" x="'+(x+4+r()*(w-10))+'" y="'+(200-h+6+r()*(h-14))+'" width="3" height="3" fill="#fde68a" style="animation-delay:-'+(r()*6).toFixed(1)+'s"/>'}x+=w+2+r()*6}}
+  return o+'</svg>'}
+function wavesSVG(){return '<svg class="wav" viewBox="0 0 1440 200" preserveAspectRatio="none"><path fill="var(--o3)" opacity=".35" d="M0 100 C240 40 480 160 720 100 C960 40 1200 160 1440 100 L1440 200 L0 200Z"><animateTransform attributeName="transform" type="translate" values="0 0;-160 8;0 0" dur="9s" repeatCount="indefinite"/></path><path fill="var(--o1)" opacity=".5" d="M0 130 C240 80 480 180 720 130 C960 80 1200 180 1440 130 L1440 200 L0 200Z"><animateTransform attributeName="transform" type="translate" values="0 0;120 -6;0 0" dur="7s" repeatCount="indefinite"/></path></svg>'}
+function curBg(){return localStorage.getItem("lqbg")||"orbes"}
+function setBg(b){localStorage.setItem("lqbg",b);sfx("ok");render()}
+function applyBg(){let b=document.getElementById("bg");if(!b){b=document.createElement("div");b.id="bg";document.body.insertBefore(b,document.body.firstChild)}const st=curBg();
+  if(b.dataset.s!==st){b.dataset.s=st;b.className="bg-"+st;b.innerHTML='<i class="ob o1"></i><i class="ob o2"></i><i class="ob o3"></i>'+(st==="ville"?skylineSVG():st==="vagues"?wavesSVG():"")}
+  document.body.classList.toggle("bgdark",st==="etoiles"||curTheme()==="galaxie");document.documentElement.style.setProperty("--zoom",localStorage.getItem("lqzoom")||"1")}
+function setZoom(z){localStorage.setItem("lqzoom",z);render()}
+/* musique générative */
+const MUS={run:false},MOODS={cosmos:{bpm:60,root:50,sc:[0,3,5,7,10],ch:[[0,7,12,15],[-2,5,10,14],[-4,3,8,12],[-5,2,7,10]],w:"sine"},zen:{bpm:52,root:57,sc:[0,2,4,7,9],ch:[[0,7,12,16],[-3,4,9,12],[-5,2,7,11],[-7,0,5,9]],w:"triangle"},aventure:{bpm:84,root:60,sc:[0,2,4,7,9],ch:[[0,4,7,12],[-3,0,4,9],[-5,-1,2,7],[-7,0,4,7]],w:"triangle"},jeu:{bpm:104,root:55,sc:[0,2,3,7,8],ch:[[0,3,7,10],[-4,0,3,8],[-2,2,5,9],[-5,-1,2,7]],w:"square"},nuit:{bpm:48,root:45,sc:[0,3,7,10,14],ch:[[0,7,10,15],[-2,5,9,14],[-5,2,7,12],[-7,0,5,10]],w:"sine"}};
+const mf=n=>440*Math.pow(2,(n-69)/12);
+function musicWanted(){return localStorage.getItem("lqmusic")!=="0"&&ROLE==="child"&&VOL>0&&!document.hidden}
+function musicVol(){return parseFloat(localStorage.getItem("lqmvol")||".5")}
+function musicMoodNow(){const s=localStorage.getItem("lqmstyle")||"auto";if(s!=="auto")return s;return({missions:"aventure",avatar:"zen",village:"zen",games:"jeu",shop:"cosmos"})[tab]||"cosmos"}
+function mnote(f,t,d,type,v,atk){const A=AC,o=A.createOscillator(),g=A.createGain();o.type=type;o.frequency.value=f;o.connect(g);g.connect(MUS.bus);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+(atk||.02));g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d+.05)}
+function musicStart(){if(MUS.run||!musicWanted())return;try{const A=tnAC();MUS.run=true;MUS.master=A.createGain();MUS.master.gain.value=0;const comp=A.createDynamicsCompressor();MUS.bus=A.createGain();const conv=A.createConvolver(),n=Math.floor(A.sampleRate*2.4),buf=A.createBuffer(2,n,A.sampleRate);for(let c=0;c<2;c++){const d=buf.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.8)}conv.buffer=buf;const wet=A.createGain();wet.gain.value=.55;MUS.bus.connect(MUS.master);MUS.bus.connect(conv);conv.connect(wet);wet.connect(MUS.master);MUS.master.connect(comp);comp.connect(A.destination);MUS.t=A.currentTime+.15;MUS.step=0;musicTick()}catch(e){MUS.run=false}}
+function musicTick(){if(!MUS.run)return;const A=AC;if(!musicWanted()){musicStop();return}MUS.master.gain.setTargetAtTime(musicVol()*VOL*.9,A.currentTime,.4);const m=MOODS[musicMoodNow()]||MOODS.cosmos,beat=60/m.bpm,eighth=beat/2;
+  while(MUS.t<A.currentTime+1.6){const bar=Math.floor(MUS.step/16)%m.ch.length,st=MUS.step%16,ch=m.ch[bar],t=MUS.t;
+    if(st===0)ch.forEach((n,i)=>mnote(mf(m.root+n),t,eighth*16.5,m.w==="square"?"triangle":m.w,.045,1.2+i*.2));
+    if(st%4===0)mnote(mf(m.root-12+ch[0]),t,beat*1.8,"sine",.12,.03);
+    if(st%2===0&&Math.random()<.72){const n=m.root+12+m.sc[Math.floor(Math.random()*m.sc.length)]+(Math.random()<.35?12:0);mnote(mf(n),t,eighth*3.2,m.w==="square"?"square":"triangle",m.w==="square"?.03:.06,.01)}
+    if(m.w==="square"&&st%4===2)mnote(mf(m.root+24+ch[Math.floor(Math.random()*4)]),t,eighth,"square",.025,.005);
+    MUS.t+=eighth;MUS.step++}
+  MUS.timer=setTimeout(musicTick,350)}
+function musicStop(){MUS.run=false;clearTimeout(MUS.timer);try{MUS.master.gain.setTargetAtTime(0,AC.currentTime,.3);const b=MUS.bus;setTimeout(()=>{try{b.disconnect()}catch(e){}},1500)}catch(e){}}
+function togMusic(){const on=localStorage.getItem("lqmusic")!=="0";localStorage.setItem("lqmusic",on?"0":"1");if(on)musicStop();else musicStart();toast(on?"🎵 Musique coupée":"🎵 Musique activée");render()}
+function setMStyle(s){localStorage.setItem("lqmstyle",s);toast("🎵 Ambiance : "+s);render()}
+function setMVol(v){localStorage.setItem("lqmvol",v)}
+document.addEventListener("pointerdown",()=>{if(localStorage.getItem("lqmusic")!=="0")musicStart()},true);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)musicStop();else if(localStorage.getItem("lqmusic")!=="0")musicStart()});
+function ambianceCard(){const m=localStorage.getItem("lqmusic")!=="0",ms=localStorage.getItem("lqmstyle")||"auto",bg=curBg(),z=localStorage.getItem("lqzoom")||"1";
+  const chip=(on,fn,txt)=>'<button class="'+(on?"g":"l")+'" style="padding:8px 12px" onclick="'+fn+'">'+txt+'</button>';
+  return themeCard()+'<div class="card"><div class="title">🌌 Fond d\'écran</div><div class="chips" style="margin-top:8px">'+[["orbes","✨ Orbes"],["etoiles","🌟 Étoiles"],["ville","🌆 Ville"],["vagues","🌊 Vagues"],["uni","⬜ Uni"]].map(x=>chip(bg===x[0],"setBg(\'"+x[0]+"\')",x[1])).join("")+'</div></div><div class="card"><div class="title">🎵 Musique d\'ambiance</div><div class="sub" style="margin:6px 0">Une musique douce créée par l\'appli, côté enfant uniquement.</div><div class="chips">'+chip(m,"togMusic()",m?"🎵 Activée":"🔇 Désactivée")+'</div><div class="chips">'+[["auto","🪄 Auto"],["cosmos","🌌 Cosmos"],["zen","🧘 Zen"],["aventure","🗺️ Aventure"],["jeu","🎮 Jeu"],["nuit","🌙 Nuit"]].map(x=>chip(ms===x[0],"setMStyle(\'"+x[0]+"\')",x[1])).join("")+'</div><div class="sub" style="margin-top:8px">Volume de la musique</div><input type="range" min="0" max="1" step=".05" value="'+musicVol()+'" oninput="setMVol(this.value)"></div><div class="card"><div class="title">🔤 Taille du texte</div><div class="chips" style="margin-top:8px">'+[["0.9","A−"],["1","A"],["1.1","A+"],["1.2","A++"]].map(x=>chip(z===x[0],"setZoom(\'"+x[0]+"\')",x[1])).join("")+'</div></div>'}
+function banner(t){const B={missions:["🎯","Mes missions","Réussis-les toutes aujourd\'hui !","#6366f1,#ec4899"],avatar:["🧑‍🎨","Mon personnage","Crée un look unique","#8b5cf6,#06b6d4"],village:["🏘️","Mon village","Fais grandir ta ville","#16a34a,#06b6d4"],games:["🎮","Zone de jeux","Entraîne-toi et gagne des Robux","#0ea5e9,#6366f1"],shop:["🛒","Boutique","Dépense tes Robux malin","#f59e0b,#ef4444"]}[t];if(!B)return"";return '<div class="banner" style="--bg1:'+B[3].split(",")[0]+';--bg2:'+B[3].split(",")[1]+'"><div class="bi">'+B[0]+'</div><div><b>'+B[1]+'</b><span>'+B[2]+'</span></div><i class="bd1"></i><i class="bd2"></i></div>'}
 function pValid(){const c=S.cpend||[];if(!(S.pending||[]).length&&c.length)return cHTML();return cHTML()+pValid0()}
 function pValid0(){
   const p=S.pending||[];let h='<h2>✅ Missions à valider</h2>';
@@ -1812,7 +1889,7 @@ function pValid0(){
   return h
 }
 const HIDE={acc:[3,21,23,24,25]};
-function vAvatar(){return '<button class="o" style="width:100%;margin-bottom:10px;font-size:18px" onclick="avOpen()">🧑‍🎨 Ouvrir l\'éditeur d\'avatar</button>'+themeCard()+updCard()+vAvatar0()}
+function vAvatar(){return '<button class="o" style="width:100%;margin-bottom:10px;font-size:18px" onclick="avOpen()">🧑‍🎨 Ouvrir l\'éditeur d\'avatar</button>'+det("amb","🎨 Ambiance, fond et musique",ambianceCard(),0)+updCard()+vAvatar0()}
 function vAvatar0(){
   const a=S.avatar;
   const row=(k,arr,lab)=>'<div class="sub" style="margin:6px 0">'+lab+'</div><div class="chips">'+arr.map((c,i)=>'<button class="opt '+((a[k]||0)===i?"on":"")+'" style="background:'+c+'" onclick="setAv(\''+k+'\','+i+')">'+(owned(k,i)?"":'<span class="lk">🔒</span>')+'</button>').join("")+'</div>';
@@ -2246,7 +2323,7 @@ function histHTML(){
   S.history.slice(0,60).forEach(x=>{h+='<div class="card row"><div class="emo">'+esc(x.emoji||"✅")+'</div><div class="grow"><div class="title">'+esc(x.name)+'</div><div class="sub">'+(x.type==="penalty"?"Perdu · −"+x.amount+" XP":(x.type==="buy"?"Acheté · −":x.type==="bonus"?"Bonus · +":"Validée · +")+x.amount+" Robux")+' · '+x.date.split("-").reverse().join("/")+' '+(x.time||"")+'</div></div>'+(x.type==="task"?'<button class="o" onclick="undo(\''+x.id+'\')">Annuler</button>':'')+'</div>'});
   return h
 }
-function pMore(){const h=pMore0();const parts=h.split('<div class="card');const head=parts.shift();const G=[["👤 Profil",/Prénom|Profil|Messagerie/],["🎨 Apparence",/Thème/],["🔄 Mise à jour",/Mise à jour de l|Version inst/],["✅ Missions et notifications",/Validation|Notifications/],["📅 Périodes",/Périodes/],["📲 Appareils",/Code famille|Installer|Tablette de l|Changer le rôle/],["🗣️ Voix",/Voix/],["🔐 Sécurité et sauvegarde",/Code secret|Sauvegarde|Confidentialité|Changer de f/]];const bk=G.map(()=>"");parts.forEach(p=>{const t=p.replace(/<[^>]+>/g," ");let k=G.findIndex(g=>g[1].test(t));if(k<0)k=G.length-1;bk[k]+='<div class="card'+p});return head+G.map((g,i)=>bk[i]?det("pm"+i,g[0],bk[i],i===0?1:0):"").join("")}
+function pMore(){const h=pMore0();const parts=h.split('<div class="card');const head=parts.shift();const G=[["👤 Profil",/Prénom|Profil|Messagerie/],["🎨 Apparence",/Thème|Fond d|Musique d|Taille du texte/],["🔄 Mise à jour",/Mise à jour de l|Version inst/],["✅ Missions et notifications",/Validation|Notifications/],["📅 Périodes",/Périodes/],["📲 Appareils",/Code famille|Installer|Tablette de l|Changer le rôle/],["🗣️ Voix",/Voix/],["🔐 Sécurité et sauvegarde",/Code secret|Sauvegarde|Confidentialité|Changer de f/]];const bk=G.map(()=>"");parts.forEach(p=>{const t=p.replace(/<[^>]+>/g," ");let k=G.findIndex(g=>g[1].test(t));if(k<0)k=G.length-1;bk[k]+='<div class="card'+p});return head+G.map((g,i)=>bk[i]?det("pm"+i,g[0],bk[i],i===0?1:0):"").join("")}
 
 function pMore0(){
   window._pm=1;
@@ -2255,7 +2332,7 @@ function pMore0(){
   +'<div class="card"><div class="title">Code famille</div><div style="font-size:26px;font-weight:900;letter-spacing:2px;margin:6px 0">'+esc(fam)+'</div><div class="sub">À entrer sur l\'appareil de l\'enfant pour rejoindre l\'espace. Ne le partage qu\'avec ta famille.</div></div>'
   +'<div class="card"><div class="title">Code secret parent</div><input id="np" type="password" inputmode="numeric" maxlength="4" placeholder="Nouveau code (4 chiffres)"><button class="o" onclick="savePin()">Changer le code</button></div>'
   +'<div class="card center"><div class="title">💾 Sauvegarde</div><button class="g" onclick="exportData()">📥 Télécharger une sauvegarde</button><div class="sub" style="margin:8px 0">Pour restaurer :</div><label style="display:inline-block;padding:10px 16px;border-radius:14px;background:#ede9fe;font-weight:700">📤 Choisir un fichier<input type="file" accept=".json,application/json" style="display:none" onchange="importData(this)"></label></div>'
-  +'<div class="card"><div class="title">📲 Installer comme une application</div><div class="sub" style="margin:6px 0">🍎 <b>iPhone / iPad</b> (Safari) : appuie sur le bouton Partager, puis « Sur l\'écran d\'accueil ».<br>🤖 <b>Android</b> (Chrome) : menu ⋮ puis « Installer l\'application » ou « Ajouter à l\'écran d\'accueil ».</div></div><div class="card"><div class="title">📲 Tablette de l\'enfant</div><div class="sub" style="margin:6px 0">Envoie ce lien à la tablette : elle sera connectée automatiquement et n\'aura <b>que le côté enfant</b>, sans aucun accès au côté parent.<br>🍎 Sur l\'iPad : ouvre le lien dans <b>Safari</b>, attends que le jeu s\'affiche, puis Partager → « Sur l\'écran d\'accueil ». Ne retape rien : l\'icône garde la connexion.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="g" onclick="shareKid()">📤 Envoyer le lien</button><button class="l" onclick="copyKid()">📋 Copier</button></div></div><div class="card"><div class="title">✅ Validation des missions</div><div class="sub" style="margin:6px 0">Quand c\'est activé, '+esc(N())+' envoie ses missions et c\'est toi qui les valides (onglet Valider). Les Robux sont donnés après ta validation.</div><button class="'+(S.needVal?"g":"l")+'" onclick="togVal()">'+(S.needVal?"✅ Activée":"Désactivée — appuie pour activer")+'</button></div><div class="card"><div class="title">🔔 Notifications</div><div class="sub" style="margin:6px 0">Prévient ce téléphone quand une mission attend ta validation (quand l\'application est ouverte ou en arrière-plan).</div><button class="p" onclick="askNotif()">'+("Notification" in window&&Notification.permission==="granted"?"🔔 Activées":"🔔 Activer")+'</button></div>'+'<div class="card"><div class="title">💌 Messagerie famille</div><div class="sub" style="margin:6px 0">Ton enfant peut t\'écrire (bouton 💌). Choisis comment tes messages sont signés :</div><input id="pnm" maxlength="20" value="'+esc(pName())+'" placeholder="Papa, Maman…"><button class="g" onclick="S.pname=$(\'#pnm\').value.trim()||\'Papa / Maman\';save();toast(\'Enregistré ✅\')">Enregistrer</button></div>'+themeCard()+''+updCard()+''+ntCard()+ntCardK()+'<div class="card"><div class="title">🔐 Bouton parent sur la tablette de l\'enfant</div><div class="sub" style="margin:6px 0">Un bouton « Parents » (protégé par ton code) s\'affiche en haut à droite côté enfant. Tu peux le cacher sur la tablette de l\'enfant.</div><button class="'+(S.hidePB?"l":"g")+'" onclick="togPB()">'+(S.hidePB?"Caché sur la tablette":"Visible partout")+'</button></div>'+vacCard()+'<div class="card"><div class="title">🗣️ Voix du nounours</div><div class="sub" style="margin:6px 0">Choisis la voix, la vitesse et la hauteur (sur cet appareil).</div><button class="p" onclick="pxVoice()">Choisir la voix</button></div><div class="card center"><button class="l" onclick="chRole()">📱 Changer le rôle de cet appareil</button></div>'
+  +'<div class="card"><div class="title">📲 Installer comme une application</div><div class="sub" style="margin:6px 0">🍎 <b>iPhone / iPad</b> (Safari) : appuie sur le bouton Partager, puis « Sur l\'écran d\'accueil ».<br>🤖 <b>Android</b> (Chrome) : menu ⋮ puis « Installer l\'application » ou « Ajouter à l\'écran d\'accueil ».</div></div><div class="card"><div class="title">📲 Tablette de l\'enfant</div><div class="sub" style="margin:6px 0">Envoie ce lien à la tablette : elle sera connectée automatiquement et n\'aura <b>que le côté enfant</b>, sans aucun accès au côté parent.<br>🍎 Sur l\'iPad : ouvre le lien dans <b>Safari</b>, attends que le jeu s\'affiche, puis Partager → « Sur l\'écran d\'accueil ». Ne retape rien : l\'icône garde la connexion.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="g" onclick="shareKid()">📤 Envoyer le lien</button><button class="l" onclick="copyKid()">📋 Copier</button></div></div><div class="card"><div class="title">✅ Validation des missions</div><div class="sub" style="margin:6px 0">Quand c\'est activé, '+esc(N())+' envoie ses missions et c\'est toi qui les valides (onglet Valider). Les Robux sont donnés après ta validation.</div><button class="'+(S.needVal?"g":"l")+'" onclick="togVal()">'+(S.needVal?"✅ Activée":"Désactivée — appuie pour activer")+'</button></div><div class="card"><div class="title">🔔 Notifications</div><div class="sub" style="margin:6px 0">Prévient ce téléphone quand une mission attend ta validation (quand l\'application est ouverte ou en arrière-plan).</div><button class="p" onclick="askNotif()">'+("Notification" in window&&Notification.permission==="granted"?"🔔 Activées":"🔔 Activer")+'</button></div>'+'<div class="card"><div class="title">💌 Messagerie famille</div><div class="sub" style="margin:6px 0">Ton enfant peut t\'écrire (bouton 💌). Choisis comment tes messages sont signés :</div><input id="pnm" maxlength="20" value="'+esc(pName())+'" placeholder="Papa, Maman…"><button class="g" onclick="S.pname=$(\'#pnm\').value.trim()||\'Papa / Maman\';save();toast(\'Enregistré ✅\')">Enregistrer</button></div>'+ambianceCard()+''+updCard()+''+ntCard()+ntCardK()+'<div class="card"><div class="title">🔐 Bouton parent sur la tablette de l\'enfant</div><div class="sub" style="margin:6px 0">Un bouton « Parents » (protégé par ton code) s\'affiche en haut à droite côté enfant. Tu peux le cacher sur la tablette de l\'enfant.</div><button class="'+(S.hidePB?"l":"g")+'" onclick="togPB()">'+(S.hidePB?"Caché sur la tablette":"Visible partout")+'</button></div>'+vacCard()+'<div class="card"><div class="title">🗣️ Voix du nounours</div><div class="sub" style="margin:6px 0">Choisis la voix, la vitesse et la hauteur (sur cet appareil).</div><button class="p" onclick="pxVoice()">Choisir la voix</button></div><div class="card center"><button class="l" onclick="chRole()">📱 Changer le rôle de cet appareil</button></div>'
   +'<div class="card"><div class="title">🔐 Confidentialité</div><div class="sub" style="margin:6px 0">N\'écris jamais d\'informations personnelles (adresse, téléphone, nom de famille, école) dans l\'application. Les données sont enregistrées dans la base Firebase de ton projet.</div><button class="r" onclick="wipeAll()">🗑 Effacer toutes les données de la famille</button></div>'
   +'<div class="card center"><button class="l" onclick="resetAll()">Changer de famille / configuration</button></div>'
 }
