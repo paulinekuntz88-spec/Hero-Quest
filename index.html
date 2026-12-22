@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Liam Quest</title>
+<title>Hero Quest</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#6366f1"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hero Quest"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="format-detection" content="telephone=no"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 :root{--bg:#eef6ff;--card:#fff;--ink:#1f2a44;--mute:#6b7a99;--blue:#3b82f6;--green:#22c55e;--orange:#fb923c;--pink:#f472b6;--purple:#8b5cf6;--gold:#fbbf24}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -115,13 +116,64 @@ button.g:not(:disabled){animation:pulse 1.8s infinite}
 .jmp{animation:jmp 1s ease-in-out infinite;margin-bottom:6px}
 .jmp svg{filter:drop-shadow(0 8px 6px rgba(0,0,0,.35))}
 .lk{font-size:14px;color:#fff}
+details.dt{background:#fff;border-radius:22px;margin-bottom:12px;box-shadow:0 6px 18px rgba(31,42,68,.08);padding:4px 12px 10px}
+details.dt summary{font-weight:800;font-size:17px;padding:12px 2px;cursor:pointer;list-style:none}
+details.dt summary::after{content:"▾";float:right}
+details.dt[open] summary::after{content:"▴"}
+details.dt .card{box-shadow:none;background:#f8fafc}
+@keyframes fallS{0%{transform:translateY(-40px) rotate(0)}100%{transform:translateY(105vh) rotate(360deg)}}
+#seas{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.sn{position:absolute;top:0;opacity:.75;animation:fallS linear infinite}
+body[data-s=noel] .hero{background:linear-gradient(135deg,#dc2626,#15803d 70%,#fbbf24)}
+body[data-s=halloween] .hero{background:linear-gradient(135deg,#1f2937,#ea580c 70%,#7c3aed)}
+body[data-s=printemps] .hero{background:linear-gradient(135deg,#ec4899,#22c55e 80%)}
+body[data-s=ete] .hero{background:linear-gradient(135deg,#f59e0b,#06b6d4 80%)}
+body[data-s=automne] .hero{background:linear-gradient(135deg,#b45309,#dc2626 80%)}
+body[data-s=hiver] .hero{background:linear-gradient(135deg,#3b82f6,#06b6d4 80%)}
+body[data-s=noel]{background:linear-gradient(180deg,#e0f2fe 0,#fee2e2 100%) fixed}
+body[data-s=halloween]{background:linear-gradient(180deg,#fed7aa 0,#ddd6fe 100%) fixed}
+main,header{position:relative;z-index:2}
+body.parent #pxb,body.parent #vb,body.parent #vp,body.parent #pxp{display:none!important}
+body.parent{background:linear-gradient(180deg,#e0e7ff 0,#ccfbf1 55%,#fef9c3 100%) fixed!important}
+body.parent #seas{display:none}
+.phero{background:linear-gradient(135deg,#6366f1,#06b6d4 70%,#34d399);color:#fff;border-radius:28px;padding:16px;display:flex;gap:14px;align-items:center;box-shadow:0 12px 26px rgba(79,70,229,.3)}
+.phero .pav{background:rgba(255,255,255,.35);border-radius:50%;padding:4px;flex:none}
+.phero h1{margin:2px 0}
+body.parent nav button.on{background:linear-gradient(135deg,#6366f1,#06b6d4)}
+body.parent .card{animation:none;border-top:4px solid #c7d2fe}
+body.parent h2{color:#312e81}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+.tile{border-radius:20px;padding:14px;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.12)}
+.tile b{display:block;font-size:30px}.tile span{font-size:14px;opacity:.95}
+.t1{background:linear-gradient(135deg,#22c55e,#14b8a6)}.t2{background:linear-gradient(135deg,#8b5cf6,#ec4899)}.t3{background:linear-gradient(135deg,#f97316,#f43f5e)}.t4{background:linear-gradient(135deg,#3b82f6,#6366f1)}
+.ban{background:linear-gradient(135deg,#fbbf24,#fb923c);color:#fff;font-weight:800;text-align:center;padding:14px;border-radius:20px;margin:12px 0;box-shadow:0 6px 16px rgba(251,146,60,.4);animation:pulse 1.8s infinite}
+html{-webkit-text-size-adjust:100%}
+body{touch-action:manipulation;-webkit-user-select:none;user-select:none;overscroll-behavior-y:none}
+input,select,textarea{-webkit-user-select:text;user-select:text;font-size:16px}
+textarea{font-size:16px!important}
+#app{max-width:760px;margin:0 auto}
+header{padding-top:calc(18px + env(safe-area-inset-top))}
+nav{left:50%!important;right:auto!important;width:calc(100% - 20px);max-width:740px;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom))!important}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+#vb{bottom:calc(12px + env(safe-area-inset-bottom))!important;left:calc(12px + env(safe-area-inset-left))!important}
+#vp{bottom:calc(66px + env(safe-area-inset-bottom))!important}
+#pxb{bottom:calc(96px + env(safe-area-inset-bottom))!important;right:calc(12px + env(safe-area-inset-right))!important}
+#pxp{bottom:calc(160px + env(safe-area-inset-bottom))!important;left:50%!important;right:auto!important;width:calc(100% - 20px);max-width:600px;transform:translateX(-50%)}
+.ov{padding-top:max(20px,env(safe-area-inset-top));padding-bottom:max(20px,env(safe-area-inset-bottom))}
+@media (max-width:360px){nav button{font-size:10px}nav button span{font-size:20px}.hero h1{font-size:18px}}
+@media (min-width:700px){.tiles{grid-template-columns:repeat(4,1fr)}main{padding:8px 24px}}
 </style></head><body>
 <div class="toast" id="toast"></div><div id="flash"></div><button id="pxb" onclick="pxToggle()">🤖</button><div id="pxp"><div class="hd"><span class="hl"><span id="pxf"></span><b id="pxn"></b></span><span><span class="hb" onclick="pxRename()">✏️</span><span class="hb" id="pxs" onclick="pxTTS()">🔊</span><span class="hb" onclick="pxToggle()">✖</span></span></div><div id="pxm"></div><div id="pxq"></div><div id="pxi"><input id="pxt" placeholder="Écris ici..." onkeydown="if(event.keyCode===13)pxSend()"><button class="mic" id="pxmic" onclick="pxListen()">🎤</button><button class="g" onclick="pxSend()">➤</button></div></div><button id="vb" onclick="vpToggle()">🔊</button><div id="vp">🔊 Volume des sons<input type="range" id="vr" min="0" max="100" oninput="setVol(this.value)"><div id="vl" style="font-size:13px;margin-top:4px"></div></div>
 <div id="app"></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-const PARENT_CODE="5426";
+const LEGACY_PIN="5426";
+const BUILTIN_CFG=null;
+const N=()=>(S&&S.child&&S.child.name)||"toi";
+let ROLE=localStorage.getItem("lq_role"),ptab="dash",unsub=null,INSIDE=false;
+function hpin(p){let x=5381;const s="lq|"+p;for(let i=0;i<s.length;i++)x=((x<<5)+x+s.charCodeAt(i))>>>0;return String(x)}
 const PENALTY=30;
 const DAYS=["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"];
 const SKIN=["#ffdbb4","#f1c27d","#c68642","#8d5524"];
@@ -132,27 +184,27 @@ const ACC=["","🎩","👑","🕶️","🧢","🎧","🤠","🥷","🪖","🔥"]
 const PRICE={acc:[0,2,5,2,2,3,4,5,6,8],hair:[0,0,0,3,3,3],shirt:[0,0,0,3,3,3]};
 const INAME={acc:["Aucun","Haut-de-forme","Couronne","Lunettes de soleil","Casquette","Casque audio","Chapeau de cow-boy","Ninja","Casque de chevalier","Flamme"],hair:["Brun foncé","Châtain","Blond","Rouge","Bleu","Violet"],shirt:["Bleu","Vert","Orange","Rose","Violet","Rouge"]};
 const ILAB={acc:"Accessoire",hair:"Cheveux",shirt:"T-shirt"};
-function owned(k,i){return !PRICE[k][i]||(S.owned||[]).includes(k+i)}
+function owned(k,i){return !PRICE[k]||!PRICE[k][i]||(S.owned||[]).includes(k+i)}
 function buyItem(k,i){
   const pr=PRICE[k][i];if(owned(k,i))return;
   if(S.robux<pr)return fail("Pas assez de Robux 💎");
   if(!confirm("Acheter « "+INAME[k][i]+" » pour "+pr+" Robux ?"))return;
   inc("buys");S.robux-=pr;S.owned=(S.owned||[]).concat([k+i]);S.avatar[k]=i;
-  S.history.unshift({id:uid(),type:"buy",date:today(),time:new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),name:"Objet du jeu : "+INAME[k][i],emoji:"🎨",amount:pr});S.history=S.history.slice(0,200);
+  S.history.unshift({id:uid(),type:"buy",date:today(),time:nowD().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),name:"Objet du jeu : "+INAME[k][i],emoji:"🎨",amount:pr});S.history=S.history.slice(0,200);
   save();sfx("win");confetti(70);toast("🎉 Nouveau look : "+INAME[k][i])
 }
 function recScore(k,pts,ok){
-  S.scores=S.scores||[];if(ok===5)inc("perf5");if(!pts)return;
+  S.scores=S.scores||[];S.gs=S.gs||{};S.gs[k]=S.gs[k]||{n:0,ok:0};S.gs[k].n++;S.gs[k].ok+=ok;if(ok===5)inc("perf5");if(!pts)return;
   S.scores.push({k:k,pts:pts,ok:ok,date:today()});S.scores.sort((a,b)=>b.pts-a.pts);S.scores=S.scores.slice(0,10)
 }
 const RIV=[["🧙","Merlin le Mage",500],["🥷","Ninja Léo",470],["🤖","Robo-Zoé",430],["🐲","Dragonnet",390],["🧑‍🚀","Capitaine Luna",350],["🦊","Renard Rusé",300]];
 function hsh(s){let x=0;for(let i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i))%100003;return x}
-function weekStart(){const d=new Date(),k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function weekStart(){const d=nowD(),k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function rankHTML(){
   const ws=weekStart(),mine=Math.max(0,...(S.scores||[]).filter(x=>x.date>=ws).map(x=>x.pts));
   const f=0.5+0.5*(dayIdx()+1)/7;
   let l=RIV.map(r=>({e:r[0],n:r[1],p:Math.max(40,Math.round((r[2]+(hsh(ws+r[1])%90)-45+(hsh(today()+r[1])%80)-40)*f))}));
-  l.push({e:"🧑",n:"Liam (toi)",p:mine,me:1});
+  l.push({e:"🧑",n:N()+" (toi)",p:mine,me:1});
   l.sort((a,b)=>b.p-a.p);
   if(mine>0&&l[0].me&&!(S.st&&S.st.first))setTimeout(()=>inc("first"),300);
   const md=["🥇","🥈","🥉"],pos=l.findIndex(x=>x.me)+1;
@@ -161,25 +213,28 @@ function rankHTML(){
   return h+'<div class="sub" style="margin-top:8px">Les autres joueurs sont des personnages virtuels 🤖. Ton score de la semaine est ton meilleur score de mini-jeu.</div></div>'
 }
 function leaderHTML(){
-  const s=S.scores||[];let h=rankHTML()+'<h2>🏅 Mes records</h2>';
-  if(!s.length)return h+'<div class="card center sub">Joue pour entrer dans le classement ! 🏆</div>';
-  const nm={math:"🔢 Maths",fr:"📚 Français",en:"🇬🇧 Anglais",logic:"🧩 Logique"},md=["🥇","🥈","🥉","4️⃣","5️⃣"];
-  h+='<div class="card">';s.slice(0,5).forEach((x,i)=>{h+='<div class="row" style="padding:6px 0"><div class="emo">'+md[i]+'</div><div class="grow"><div class="title">'+nm[x.k]+' · '+x.pts+' pts</div><div class="sub">'+x.ok+'/5 · '+x.date.split("-").reverse().join("/")+'</div></div></div>'});
-  return h+'</div>'
+  const s=S.scores||[],md=["🥇","🥈","🥉","4️⃣","5️⃣"];let r='';
+  if(!s.length)r='<div class="card center sub">Joue pour entrer dans le classement ! 🏆</div>';
+  else{r='<div class="card">';s.slice(0,5).forEach((x,i)=>{r+='<div class="row" style="padding:6px 0"><div class="emo">'+md[i]+'</div><div class="grow"><div class="title">'+SUBJ[x.k][0]+" "+SUBJ[x.k][1]+' · '+x.pts+' pts</div><div class="sub">'+x.ok+'/5 · '+x.date.split("-").reverse().join("/")+'</div></div></div>'});r+='</div>'}
+  return det("lb","🏆 Classement de la semaine",rankHTML().replace(/<h2>[^<]*<\/h2>/,""),1)+det("lr","🏅 Mes records",r,0)
 }
 let db=null,ref=null,S=null,tab="missions",parentOK=false;
 const $=s=>document.querySelector(s);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-const dayIdx=()=>(new Date().getDay()+6)%7;
-let AC=null;let VOL=parseFloat(localStorage.getItem("lqvol")||"0.7");
-function tone(f,t,d,type){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type||"triangle";o.frequency.value=f;o.connect(g);g.connect(AC.destination);const s=AC.currentTime+t;g.gain.setValueAtTime(0.0001,s);g.gain.exponentialRampToValueAtTime(Math.max(0.0002,0.3*VOL),s+0.02);g.gain.exponentialRampToValueAtTime(0.0001,s+d);o.start(s);o.stop(s+d+0.05)}catch(e){}}
+let OFF=0;const nowD=()=>new Date(Date.now()+OFF);
+const ds=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const yesterday=()=>{const d=nowD();d.setDate(d.getDate()-1);return ds(d)};
+const today=()=>{const d=nowD();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const dayIdx=()=>(nowD().getDay()+6)%7;
+let AC=null;document.addEventListener("pointerdown",()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}catch(e){}},{once:true});let VOL=parseFloat(localStorage.getItem("lqvol")||"0.7");
+function tone(f,t,d,type){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.type=type||"triangle";o.frequency.value=f;o.connect(g);g.connect(AC.destination);const s=AC.currentTime+t;g.gain.setValueAtTime(0.0001,s);g.gain.exponentialRampToValueAtTime(Math.max(0.0002,0.3*VOL),s+0.02);g.gain.exponentialRampToValueAtTime(0.0001,s+d);o.start(s);o.stop(s+d+0.05)}catch(e){}}
 function sfx(k){if(VOL===0)return;
   if(k==="ok"){tone(660,0,.12);tone(880,.1,.2)}
   if(k==="level"){[523,659,784,1047].forEach((f,i)=>tone(f,i*.12,.25))}
   if(k==="epic"){[392,523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,i*.14,.35,"square"));[196,262,330].forEach(f=>tone(f,0,1.4,"sawtooth"))}
   if(k==="win"){[523,523,523,659,784,659,784,1047].forEach((f,i)=>tone(f,[0,.13,.26,.4,.6,.8,.95,1.15][i],i==7?.8:.2,"square"));[262,392,523].forEach(f=>tone(f,1.15,.9,"triangle"))}
+  if(k==="valid"){[784,988,1175,1568].forEach((f,i)=>tone(f,i*.11,.35,"sine"));tone(392,0,.8,"triangle")}
   if(k==="down"){tone(400,0,.2);tone(300,.18,.3)}
 }
 function confetti(n){
@@ -207,7 +262,7 @@ function celebrate(){
   sfx("epic");confetti(160);setTimeout(()=>confetti(120),1200);
   const o=document.createElement("div");o.className="ov";
   let c="";for(let i=0;i<40;i++){c+='<span class="cf" style="left:'+Math.random()*100+'%;animation-duration:'+(2+Math.random()*3)+'s;animation-delay:'+Math.random()*2+'s">'+["🎉","⭐","💎","✨","🪙"][i%5]+'</span>'}
-  o.innerHTML=c+'<div class="dr">🐉</div><h1>BRAVO LIAM !</h1><p style="font-size:18px">Tu as construit le Repaire du dragon !<br>Récompense spéciale : +50 Robux 💎<br>Titre : Maître du village 👑</p><button class="g" style="font-size:18px;margin-top:14px" onclick="this.parentNode.remove()">Super !</button>';
+  o.innerHTML=c+'<div class="dr">🐉</div><h1>BRAVO '+esc(N()).toUpperCase()+' !</h1><p style="font-size:18px">Tu as construit le Repaire du dragon !<br>Récompense spéciale : +50 Robux 💎<br>Titre : Maître du village 👑</p><button class="g" style="font-size:18px;margin-top:14px" onclick="this.parentNode.remove()">Super !</button>';
   document.body.appendChild(o);
   if(navigator.vibrate)navigator.vibrate([200,100,200,100,400]);
 }
@@ -221,13 +276,13 @@ function applyPenalty(){
     if(ds>=t0||n++>14)break;
     const di=(d.getDay()+6)%7;
     const list=S.tasks.filter(t=>t.days.includes(di)&&(!t.created||t.created<=ds));
-    if(list.length){const dn=(S.done[ds]||[]).length;
+    if(list.length){const dn=(S.done[ds]||[]).length+(S.pending||[]).filter(p=>p.date===ds).length;
       if(dn<Math.ceil(list.length/2)&&S.xp>0){const l=Math.min(PENALTY,S.xp);S.xp-=l;lost+=l;
         S.history.unshift({id:uid(),type:"penalty",date:ds,time:"",name:"Missions oubliées ("+dn+"/"+list.length+")",emoji:"😴",amount:l})}}
     d.setDate(d.getDate()+1);
   }
   S.lastCheck=t0;S.history=S.history.slice(0,200);
-  if(lost)setTimeout(()=>{fail("😴 Liam a perdu "+lost+" XP")},800);
+  if(lost)setTimeout(()=>{fail("😴 "+N()+" a perdu "+lost+" XP")},800);
   return true;
 }
 function vpToggle(){const p=document.getElementById("vp");p.style.display=p.style.display==="block"?"none":"block";document.getElementById("vr").value=Math.round(VOL*100);setVol(Math.round(VOL*100),1)}
@@ -278,21 +333,25 @@ function pxListen(){
     r.onresult=e=>{document.getElementById("pxt").value=e.results[0][0].transcript;pxSend()};
     r.start()}catch(e){fail("Le micro ne marche pas")}
 }
-function pxToggle(){const p=document.getElementById("pxp");const o=p.style.display==="flex";p.style.display=o?"none":"flex";if(!o){pxHead();if(!pxMsgs.length)pxAdd("b","Salut Liam ! Je suis "+pxN()+" 🤖, ton guide rigolo. Bip bop ! Je t\'explique les règles du jeu et je suis là si tu as envie de parler. Attention : je suis un petit robot, pas une vraie personne. Si tu me dis des choses graves, tes parents peuvent être prévenus pour t\'aider 💙");pxQ()}}
+function pxToggle(){const p=document.getElementById("pxp");const o=p.style.display==="flex";p.style.display=o?"none":"flex";if(!o){pxHead();if(!pxMsgs.length)pxAdd("b","Salut "+N()+" ! Je suis "+pxN()+" 🤖, ton guide rigolo. Bip bop ! Je t\'explique les règles du jeu et je suis là si tu as envie de parler. Attention : je suis un petit robot, pas une vraie personne. Si tu me dis des choses graves, tes parents peuvent être prévenus pour t\'aider 💙");pxQ()}}
 function pxQ(){document.getElementById("pxq").innerHTML=PXQ.map((q,i)=>'<button onclick="pxAsk('+i+')">'+q+'</button>').join("")}
 function pxAsk(i){document.getElementById("pxt").value=PXQ[i];pxSend()}
 function pxAdd(w,t,warn,mood){pxMsgs.push([w,t]);if(w==="b")pxTalk(mood||"happy",t);const m=document.getElementById("pxm");m.innerHTML+='<div class="mb '+w+(warn?" w":"")+'" style="'+(w==="b"&&!warn?"animation:slide .3s both,wob .6s":"")+'">'+t+'</div>';m.scrollTop=m.scrollHeight}
 function pxNorm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
 const PXBAD=["harcel","frappe","tape ","tapent","me bat","bagarre","violence","peur","j\'ai mal","mal au ventre","triste","pleure","mourir","suicide","me tuer","me faire du mal","personne m\'aime","deteste ma vie","seul","je suis nul","touche","pas a l\'aise","inconnu","etranger","adresse","mot de passe","numero de telephone","secret","menace","drogue","arme","couteau","aide moi","au secours","brime","moque","rejet"];
 function pxCheck(t){const n=pxNorm(t);return PXBAD.filter(w=>n.includes(w))}
-const PXFUN=["Bip bop ! 🤖","Zou, c\'est parti ! 🚀","Oh là là, quelle question ! 😲","Par tous les creepers ! 💚","Hop hop hop ! ✨","Bzzzt, mes circuits chauffent ! 🔥","Youpi banane ! 🍌","Trop fort, Liam ! 💪","Waouh, quel champion ! 🏆","Ça roule ma poule ! 🐔","Pixel-tastique ! 🎮","Zut de zut ! 😅"];
+const PXFUN=["Bip bop ! 🤖","Zou, c\'est parti ! 🚀","Oh là là, quelle question ! 😲","Par tous les creepers ! 💚","Hop hop hop ! ✨","Bzzzt, mes circuits chauffent ! 🔥","Youpi banane ! 🍌","Trop fort ! 💪","Waouh, quel champion ! 🏆","Ça roule ma poule ! 🐔","Pixel-tastique ! 🎮","Zut de zut ! 😅"];
 function pxFun(){return PXFUN[Math.floor(Math.random()*PXFUN.length)]+" "}
 function pxReply(t){return pxReply0(t)+(Math.random()<.6?" "+pxFun():"")}
 function pxReply0(t){
   const n=pxNorm(t),L=lvl();
-  if(/bonjour|salut|coucou|hello|hey/.test(n))return "Coucou Liam, mon héros préféré ! 😄 Prêt pour de nouvelles missions ?";
+  if(/bonjour|salut|coucou|hello|hey/.test(n))return "Coucou "+N()+" ! 😄 Prêt pour de nouvelles missions ?";
   if(/merci/.test(n))return "Avec plaisir ! 💙";
   if(/blague/.test(n)){const j=["Pourquoi les zombies n\'aiment pas les creepers ? Parce qu\'ils font des histoires qui explosent ! 💥","Que dit un villageois qui a faim ? « Hmm ! » 🍞","Pourquoi le dragon a réussi son examen ? Parce qu\'il avait du souffle ! 🐉"];return j[Math.floor(Math.random()*j.length)]}
+  if(/serie|flamme/.test(n))return "Chaque jour où tu valides au moins une mission, ta série 🔥 grandit ! À 3, 7, 14 et 30 jours de suite, tu gagnes un bonus de Robux.";
+  if(/coffre/.test(n))return "Chaque jour, valide une mission puis ouvre le coffre mystère 🎁 : tu peux y trouver des Robux, de l\'XP, et parfois un énorme jackpot !";
+  if(/defi/.test(n))return "Chaque semaine, il y a des défis 🎯 sur l\'écran Missions. Réussis-les pour gagner des Robux en plus !";
+  if(/trophee|badge/.test(n))return "Les trophées 🎖️ sont dans l\'onglet Avatar. Il y en a plein à débloquer !";
   if(/dragon|repaire|secret/.test(n))return "Chut ! 🐉 Il existe un bâtiment secret. Il se débloque au niveau 25, et il donne un gros bonus et un titre de champion ! Continue tes missions pour le découvrir.";
   if(/perd|oubli|descend|punition|moins/.test(n))return "Si tu fais moins de la moitié de tes missions dans une journée, tu perds "+PENALTY+" XP 😴. Mais tu ne perds pas tes Robux ! Si ton niveau baisse, des bâtiments s\'endorment, mais ils reviennent dès que tu remontes de niveau. Refais tes missions le lendemain et tout revient 💪";
   if(/robux|gagner|argent|diamant/.test(n))return "Chaque mission que tu valides te rapporte des Robux 💎 (le nombre dépend de la mission). Tu peux les dépenser dans la boutique 🛒 pour obtenir des cadeaux choisis avec tes parents.";
@@ -307,8 +366,8 @@ function pxSend(){
   pxAdd("u",esc(t));if(!stv("chat"))inc("chat");
   const bad=pxCheck(t);
   if(bad.length){
-    S.alerts=S.alerts||[];S.alerts.unshift({id:uid(),date:today(),time:new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),text:t.slice(0,300),words:bad.slice(0,4).join(", "),seen:false});S.alerts=S.alerts.slice(0,50);save();render();
-    setTimeout(()=>pxAdd("b","Merci de me l\'avoir dit, Liam 💙 Ce que tu ressens est important. Parles-en vite à papa, maman ou un adulte en qui tu as confiance : ils sont là pour t\'aider. Je les ai prévenus pour qu\'ils viennent te voir. Si tu es en danger ou si quelqu\'un te fait du mal, tu peux appeler le 119 (gratuit, à toute heure) ou le 112.",true,"caring"),500);
+    S.alerts=S.alerts||[];S.alerts.unshift({id:uid(),date:today(),time:nowD().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),text:t.slice(0,300),words:bad.slice(0,4).join(", "),seen:false});S.alerts=S.alerts.slice(0,50);save();render();
+    setTimeout(()=>pxAdd("b","Merci de me l\'avoir dit, "+N()+" 💙 Ce que tu ressens est important. Parles-en vite à papa, maman ou un adulte en qui tu as confiance : ils sont là pour t\'aider. Je les ai prévenus pour qu\'ils viennent te voir. Si tu es en danger ou si quelqu\'un te fait du mal, tu peux appeler le 119 (gratuit, à toute heure) ou le 112.",true,"caring"),500);
     return}
   pxFace("think");const r=pxReply(t);const md=/ne suis pas sûr/.test(r)?"think":/blague|Que dit|Pourquoi/.test(pxNorm(t)+r.slice(0,12))?"excited":"happy";setTimeout(()=>pxAdd("b",r,false,md),600);
 }
@@ -317,22 +376,22 @@ function alertsHTML(){
   let h='<h2>🚨 Alertes du guide</h2>';a.forEach(x=>{h+='<div class="card alr"><div class="title">'+esc(x.text)+'</div><div class="sub">'+x.date.split("-").reverse().join("/")+" "+x.time+" · mots repérés : "+esc(x.words)+'</div><button class="r" onclick="delAlert(\''+x.id+'\')">Effacer</button></div>'});return h}
 function delAlert(id){S.alerts=(S.alerts||[]).filter(x=>x.id!==id);save();render()}
 
-const SUBJ={math:["🔢","Maths","Calcul mental et suites"],fr:["📚","Français","Orthographe et conjugaison"],en:["🇬🇧","Anglais","Traduis les mots"]};
+const SUBJ={math:["🔢","Maths","Calcul mental"],fr:["📚","Français","Orthographe et conjugaison"],en:["🇬🇧","Anglais","Traduis les mots"],logic:["🧩","Logique","Suites de nombres"],time:["⏰","Heures","Lis l'horloge"],dict:["🎧","Dictée","Écoute et choisis l'orthographe"],cult:["🌍","Culture","Questions pour petits curieux"]};
 function shuf(a){return a.slice().sort(()=>Math.random()-.5)}
 function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
 function gDone(k){const g=S.gameDay;return !!(g&&g.date===today()&&g.done.includes(k))}
 function vGames(){
-  let h='<h2>Mini-jeux 🧠</h2><div class="card center"><div class="sub">5 questions par jeu. Avec <b>4 bonnes réponses</b>, tu gagnes 1 💎 Robux et 10 XP, une fois par matière et par jour !</div></div>';
-  Object.keys(SUBJ).concat(["logic"]).forEach(k=>{const s=k==="logic"?["🧩","Logique","Suites de nombres"]:SUBJ[k];
+  let h='<h2>Mini-jeux 🧠</h2><div class="card center"><div class="sub">5 questions par jeu. Avec <b>4 bonnes réponses</b>, tu gagnes 1 💎 Robux et 10 XP, une fois par matière et par jour (4 récompenses maximum par jour) !</div></div>';
+  Object.keys(SUBJ).forEach(k=>{const s=SUBJ[k];
     h+='<div class="card row"><div class="emo">'+s[0]+'</div><div class="grow"><div class="title">'+s[1]+'</div><div class="sub">'+s[2]+(gDone(k)?" · ✅ récompense prise":"")+'</div></div><button class="g" onclick="quiz(\''+k+'\')">Jouer</button></div>'});
   return h+leaderHTML()
 }
 function gameWin(k){
-  if(gDone(k))return false;
-  const g=S.gameDay&&S.gameDay.date===today()?S.gameDay:{date:today(),done:[]};g.done.push(k);S.gameDay=g;S.st=S.st||{};S.st.wins=(S.st.wins||0)+1;
+  if(gDone(k)||(S.gameDay&&S.gameDay.date===today()&&S.gameDay.done.length>=4))return false;
+  const g=S.gameDay&&S.gameDay.date===today()?S.gameDay:{date:today(),done:[]};g.done.push(k);S.gameDay=g;S.st=S.st||{};S.st.wins=(S.st.wins||0)+1;wc().wins++;if(!wc().subj.includes(k))wc().subj.push(k);
   const b=lvl();S.robux+=1;S.xp+=10;
-  S.history.unshift({id:uid(),type:"bonus",date:today(),time:new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),name:"Mini-jeu : "+(k==="logic"?"Logique":SUBJ[k][1]),emoji:k==="logic"?"🧩":SUBJ[k][0],amount:1});S.history=S.history.slice(0,200);
-  save();sfx("win");confetti(90);if(lvl()>b)setTimeout(()=>overlay("up","⬆️","NIVEAU "+lvl()+" !","Bravo Liam !",["⭐","🎉"],"win"),900);
+  S.history.unshift({id:uid(),type:"bonus",date:today(),time:nowD().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),name:"Mini-jeu : "+SUBJ[k][1],emoji:SUBJ[k][0],amount:1});S.history=S.history.slice(0,200);
+  save();sfx("win");confetti(90);if(lvl()>b)setTimeout(()=>overlay("up","⬆️","NIVEAU "+lvl()+" !","Bravo "+N()+" !",["⭐","🎉"],"win"),900);
   return true
 }
 function gameClose(){const o=document.getElementById("gm");if(o)o.remove();render()}
@@ -357,16 +416,33 @@ function qLogic(){
   else{s=ri(1,3);seq=[0,1,2,3].map(i=>s*Math.pow(2,i));a=s*16}
   const w=new Set();while(w.size<3){const c=a+ri(-5,5);if(c!==a&&c>0)w.add(c)}
   return{q:"Quel nombre vient après : "+seq.join(" , ")+" , ... ?",c:shuf([a].concat([...w])).map(String),a:String(a)}}
+
+function sayW(){if(!window.speechSynthesis||!window._say)return fail("Ton téléphone ne sait pas lire à voix haute");speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(window._say);u.lang="fr-FR";u.rate=.7;u.volume=Math.max(VOL,.5);speechSynthesis.speak(u)}
+function clockSVG(hh,mm){
+  const P=(a,l)=>{const r=(a-90)*Math.PI/180;return 'x2="'+(50+l*Math.cos(r)).toFixed(1)+'" y2="'+(50+l*Math.sin(r)).toFixed(1)+'"'};
+  let t="";for(let i=0;i<12;i++){const a=(i*30-90)*Math.PI/180;t+='<text x="'+(50+37*Math.cos(a)).toFixed(1)+'" y="'+(53+37*Math.sin(a)).toFixed(1)+'" font-size="9" font-weight="700" text-anchor="middle" fill="#1f2a44">'+(i===0?12:i)+'</text>'}
+  return '<div style="text-align:center;margin-top:8px"><svg width="170" height="170" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#fff" stroke="#6366f1" stroke-width="3"/>'+t+'<line x1="50" y1="50" '+P(((hh%12)+mm/60)*30,22)+' stroke="#1f2a44" stroke-width="4.5" stroke-linecap="round"/><line x1="50" y1="50" '+P(mm*6,33)+' stroke="#ef4444" stroke-width="2.5" stroke-linecap="round"/><circle cx="50" cy="50" r="3" fill="#1f2a44"/></svg></div>'
+}
+function qTime(){
+  const easy=lvl()<6,steps=easy?[0,15,30,45]:[0,5,10,15,20,25,30,35,40,45,50,55];
+  const hh=ri(1,12),mm=steps[ri(0,steps.length-1)],f=(h,m)=>h+" h "+(m<10?"0"+m:m),a=f(hh,mm),w=new Set();
+  while(w.size<3){const c=f(ri(1,12),steps[ri(0,steps.length-1)]);if(c!==a)w.add(c)}
+  return{q:"Quelle heure est-il ?",h:clockSVG(hh,mm),c:shuf([a].concat([...w])),a:a}
+}
+const DICT=[["maison","maizon","mèson"],["chocolat","chocolas","chokolat"],["lapin","lapain","lapein"],["école","écolle","éccole"],["fenêtre","fenaître","fennêtre"],["pomme","pome","pommme"],["jardin","jardain","gardin"],["voiture","voitur","voiturre"],["bonbon","bombon","bonbom"],["girafe","jirafe","giraffe"],["lumière","lumiaire","lumierre"],["crayon","crayont","craillon"],["poisson","poissont","poisonn"],["éléphant","élephant","éléfant"],["cuisine","cuizine","quisine"],["ordinateur","ordinateure","ordinatteur"],["papillon","papilon","papiyon"]];
+function qDict(){const d=DICT[ri(0,DICT.length-1)];return{q:"Écoute le mot, puis choisis la bonne orthographe.",say:d[0],c:shuf(d),a:d[0]}}
+const CULT=[["Quelle est la capitale de la France ?","Paris","Lyon","Marseille"],["Combien de pattes a une araignée ?","8","6","10"],["Quelle planète est la plus proche du Soleil ?","Mercure","Mars","Vénus"],["Quelle est la capitale de l'Espagne ?","Madrid","Barcelone","Lisbonne"],["Quelle est la capitale de l'Italie ?","Rome","Milan","Venise"],["Quelle est la capitale de l'Allemagne ?","Berlin","Munich","Vienne"],["Quel gaz respirons-nous pour vivre ?","L'oxygène","Le gaz carbonique","L'hélium"],["Combien de côtés a un hexagone ?","6","5","8"],["Quel est le plus grand océan ?","Le Pacifique","L'Atlantique","L'océan Indien"],["Quel fleuve traverse Paris ?","La Seine","La Loire","Le Rhône"],["Lequel est un mammifère ?","Le dauphin","Le requin","Le thon"],["Combien de minutes dans une heure ?","60","100","30"],["Que fabriquent les abeilles ?","Du miel","Du lait","Du sucre"],["Le Soleil est...","Une étoile","Une planète","Un satellite"],["Quel métal attire l'aimant ?","Le fer","L'or","L'argent"],["Combien de joueurs par équipe sur le terrain au football ?","11","9","15"],["Quelle langue parle-t-on au Brésil ?","Le portugais","L'espagnol","Le brésilien"],["Quel est le plus long fleuve de France ?","La Loire","La Seine","La Garonne"],["Quel est le plus grand animal terrestre ?","L'éléphant","La girafe","Le rhinocéros"],["Combien y a-t-il de jours dans une semaine ?","7","5","10"],["Quelle planète est surnommée la planète rouge ?","Mars","Jupiter","Saturne"],["Que devient l'eau à 0 °C ?","De la glace","De la vapeur","Du sable"]];
+function qCult(){const c=CULT[ri(0,CULT.length-1)];return{q:c[0],c:shuf(c.slice(1)),a:c[1]}}
 function quiz(k){
-  const gen={math:qMath,fr:qFr,en:qEn,logic:qLogic}[k],name=k==="logic"?"🧩 Logique":SUBJ[k][0]+" "+SUBJ[k][1];
+  const gen={math:qMath,fr:qFr,en:qEn,logic:qLogic,time:qTime,dict:qDict,cult:qCult}[k],name=SUBJ[k][0]+" "+SUBJ[k][1];
   const o=document.createElement("div");o.className="ov";o.id="gm";o.style.justifyContent="flex-start";o.style.paddingTop="30px";document.body.appendChild(o);
   let n=0,ok=0,t0=Date.now();
   const next=()=>{
-    if(n>=5){const win=ok>=4;const secs=Math.round((Date.now()-t0)/1000),pts=ok?ok*100+Math.max(0,90-secs):0;recScore(k,pts,ok);save();let msg=win?(gDone(k)?"🎉 Bravo ! Tu avais déjà ta récompense aujourd'hui, c'est de l'entraînement !":gameWin(k)?"🎉 Bravo ! +1 💎 Robux et +10 XP !":""):"Il fallait 4 bonnes réponses. Réessaie, tu vas y arriver ! 💪";
+    if(n>=5){const win=ok>=4;const secs=Math.round((Date.now()-t0)/1000),pts=ok?ok*100+Math.max(0,90-secs):0;recScore(k,pts,ok);save();let msg=win?(gDone(k)?"🎉 Bravo ! Tu avais déjà ta récompense aujourd'hui, c'est de l'entraînement !":gameWin(k)?"🎉 Bravo ! +1 💎 Robux et +10 XP !":"🎉 Bravo ! Tu as déjà gagné 4 récompenses aujourd'hui : reviens demain !"):"Il fallait 4 bonnes réponses. Réessaie, tu vas y arriver ! 💪";
       if(!win)sfx("down");o.innerHTML='<div class="dr" style="font-size:90px">'+(win?"🏆":"📖")+'</div><h1>'+ok+' / 5</h1><div style="font-size:20px;font-weight:800">⭐ Score : '+pts+' pts ('+secs+' s)</div><p style="font-size:18px">'+msg+'</p><button class="g" onclick="gameClose()">Terminer</button><button class="l" style="margin-top:10px" onclick="gameClose();quiz(\''+k+'\')">Rejouer</button>';return}
     const q=gen();n++;
-    o.innerHTML='<div style="font-weight:800;font-size:18px;margin-bottom:12px">'+name+' · Question '+n+'/5 · ✅ '+ok+'</div><div style="background:#fff;color:#1f2a44;border-radius:20px;padding:20px;font-size:22px;font-weight:800;width:100%;max-width:420px;margin-bottom:14px">'+esc(q.q)+'</div><div style="width:100%;max-width:420px" id="qc"></div><button class="l" style="margin-top:14px" onclick="gameClose()">Quitter</button>';
-    const box=document.getElementById("qc");
+    o.innerHTML='<div style="font-weight:800;font-size:18px;margin-bottom:12px">'+name+' · Question '+n+'/5 · ✅ '+ok+'</div><div style="background:#fff;color:#1f2a44;border-radius:20px;padding:20px;font-size:22px;font-weight:800;width:100%;max-width:420px;margin-bottom:14px">'+esc(q.q)+(q.h||"")+(q.say?'<div><button class="g" style="animation:none;margin-top:10px" onclick="sayW()">🔊 Écouter</button></div>':"")+'</div><div style="width:100%;max-width:420px" id="qc"></div><button class="l" style="margin-top:14px" onclick="gameClose()">Quitter</button>';
+    const box=document.getElementById("qc");if(q.say){window._say=q.say;setTimeout(sayW,400)}
     q.c.forEach(c=>{const b=document.createElement("button");b.className="g";b.style.cssText="width:100%;margin:6px 0;font-size:20px;animation:none";b.textContent=c;
       b.onclick=()=>{[...box.children].forEach(x=>x.disabled=true);
         if(c===q.a){ok++;b.style.background="#16a34a";sfx("ok");burst(innerWidth/2,innerHeight/2,["⭐","✨"],8)}
@@ -387,7 +463,7 @@ function checkLvlBonus(){
 }
 function openLevels(){
   const L=lvl(),o=document.createElement("div");o.className="ov";o.style.justifyContent="flex-start";o.style.overflowY="auto";o.style.paddingTop="20px";
-  let h='<h1>🏆 Les niveaux de Liam</h1><p>Tu es niveau <b>'+L+'</b> : '+lvTitle(L)[2]+' '+lvTitle(L)[1]+'</p><div style="width:100%;max-width:420px;text-align:left">';
+  let h='<h1>🏆 Les niveaux de '+esc(N())+'</h1><p>Tu es niveau <b>'+L+'</b> : '+lvTitle(L)[2]+' '+lvTitle(L)[1]+'</p><div style="width:100%;max-width:420px;text-align:left">';
   for(let i=1;i<=25;i++){
     const t=lvTitle(i),first=TITLES.some(x=>x[0]===i),b=BUILD.map((x,k)=>[x,k]).filter(x=>x[0][2]===i)[0];
     let extra="";if(first)extra+=" · Titre : "+t[2]+" "+(i===25&&L<25?"???":t[1]);
@@ -416,7 +492,10 @@ const BADGES=[
 ["l20","🌟","Légende","Atteins le niveau 20",()=>lvl()>=20],
 ["top","🥇","Numéro 1","Sois premier au classement",()=>stv("first")>=1],
 ["pix","🤖","Ami de Pixo","Discute avec ton guide",()=>stv("chat")>=1],
-["dr","🐉","Maître du dragon","Construis le repaire secret",()=>!!S.bonusDragon]];
+["dr","🐉","Maître du dragon","Construis le repaire secret",()=>!!S.bonusDragon],
+["fl","🔥","Flamme","3 jours de suite",()=>(S.streak&&S.streak.best||0)>=3],
+["ch","🎁","Chasseur de coffres","Ouvre 5 coffres",()=>stv("chests")>=5],
+["df","🎯","Chasseur de défis","Réussis un défi de la semaine",()=>!!(S.wc&&S.wc.claimed.length)]];
 function checkBadges(){
   S.badges=S.badges||[];const n=BADGES.filter(b=>!S.badges.includes(b[0])&&b[4]());
   if(!n.length)return false;
@@ -429,18 +508,106 @@ function badgesHTML(){
   BADGES.forEach(b=>{const u=o.includes(b[0]);h+='<div class="card center" style="margin:0;padding:10px;'+(u?'background:#fef9c3':'opacity:.55')+'"><div style="font-size:38px;'+(u?'':'filter:grayscale(1)')+'">'+(u?b[1]:"🔒")+'</div><div class="title" style="font-size:14px">'+(u?b[2]:"???")+'</div><div class="sub" style="font-size:12px">'+b[3]+'</div></div>'});
   return h+'</div>'
 }
+
+const OS={};
+function det(id,t,body,def){const o=OS[id]===undefined?def:OS[id];return '<details class="dt" '+(o?'open':'')+' ontoggle="OS[\''+id+'\']=this.open"><summary>'+t+'</summary>'+body+'</details>'}
+function streakNow(){const s=S.streak;return s&&(s.last===today()||s.last===yesterday())?s.n:0}
+function streakTick(){
+  const t=today(),s=S.streak=S.streak||{n:0,last:"",best:0};if(s.last===t)return;
+  s.n=s.last===yesterday()?s.n+1:1;s.last=t;s.best=Math.max(s.best||0,s.n);
+  const B={3:1,7:3,14:5,30:10}[s.n];
+  if(B){S.robux+=B;S.history.unshift({id:uid(),type:"bonus",date:t,time:"",name:"Série de "+s.n+" jours 🔥",emoji:"🔥",amount:B});
+    setTimeout(()=>overlay("buy","🔥","SÉRIE DE "+s.n+" JOURS !","Tu es en feu ! Bonus : +"+B+" Robux 💎",["🔥","⭐","🎉","💎"],"win"),1800)}
+}
+function flames(){const n=streakNow();if(!n)return"";return '<span class="pill">'+"🔥".repeat(Math.min(3,1+Math.floor(n/7)))+' '+n+' jour'+(n>1?'s':'')+'</span>'}
+function chestHTML(){
+  const d=today(),dn=(S.done[d]||[]).length;
+  if(S.chest===d)return '<div class="card center sub">🎁 Coffre du jour ouvert ✅ Reviens demain pour un nouveau !</div>';
+  if(!dn)return '<div class="card center sub">🔒 <b>Coffre mystère</b> : valide 1 mission pour l\'ouvrir !</div>';
+  return '<div class="card center"><div style="font-size:64px;animation:shake 1s infinite">🎁</div><button class="g" style="width:100%" onclick="openChest()">Ouvrir le coffre mystère !</button></div>'
+}
+function openChest(){
+  const d=today();if(S.chest===d||!(S.done[d]||[]).length)return;
+  const r=Math.random();let rb=0,xp=0,big="🎁",txt;
+  if(r<.5){rb=ri(1,2);txt="+"+rb+" Robux 💎"}else if(r<.85){xp=ri(15,35);txt="+"+xp+" XP ⭐"}else if(r<.97){rb=ri(3,4);txt="+"+rb+" Robux 💎 Super trouvaille !"}else{rb=6;big="👑";txt="JACKPOT ! +6 Robux 💎"}
+  S.chest=d;S.robux+=rb;S.xp+=xp;
+  if(rb)S.history.unshift({id:uid(),type:"bonus",date:d,time:"",name:"Coffre du jour",emoji:"🎁",amount:rb});
+  inc("chests");
+  const o=document.createElement("div");o.className="ov";o.innerHTML='<div class="dr" style="animation:shake .4s infinite;font-size:120px">🎁</div><h1>Le coffre s\'ouvre...</h1>';document.body.appendChild(o);sfx("ok");
+  setTimeout(()=>{o.innerHTML='<div class="dr" style="font-size:110px">'+big+'</div><h1>'+txt+'</h1><button class="g" onclick="this.parentNode.remove()">Super !</button>';sfx("win");confetti(110)},1400);
+}
+function wc(){const w=weekStart();if(!S.wc||S.wc.w!==w)S.wc={w:w,tasks:0,wins:0,perfect:0,subj:[],claimed:[]};return S.wc}
+const CH=[["c1","📅","Fais 12 missions",3,c=>c.tasks,12],["c2","🧠","Gagne 3 mini-jeux",3,c=>c.wins,3],["c3","🌍","Gagne en Français ET en Anglais",2,c=>(c.subj.includes("fr")?1:0)+(c.subj.includes("en")?1:0),2],["c4","🏆","Fais 2 journées parfaites",4,c=>c.perfect,2]];
+function checkCh(){
+  const c=wc(),n=CH.filter(x=>!c.claimed.includes(x[0])&&x[4](c)>=x[5]);if(!n.length)return false;
+  n.forEach(x=>{c.claimed.push(x[0]);S.robux+=x[3];S.history.unshift({id:uid(),type:"bonus",date:today(),time:"",name:"Défi : "+x[2],emoji:x[1],amount:x[3]})});
+  setTimeout(()=>overlay("buy","🎯","DÉFI RÉUSSI !",n.map(x=>x[1]+" "+x[2]+" : +"+x[3]+" 💎").join("<br>"),["🎯","⭐","🎉","💎"],"win"),1500);return true
+}
+function chHTML(){
+  const c=wc();let h='';
+  CH.forEach(x=>{const v=Math.min(x[5],x[4](c)),ok=c.claimed.includes(x[0]);
+    h+='<div class="row" style="padding:6px 0"><div class="emo" style="font-size:26px">'+x[1]+'</div><div class="grow"><div class="title" style="font-size:15px">'+x[2]+' '+(ok?"✅":"")+'</div><div style="height:10px;background:#e5e7eb;border-radius:9px;overflow:hidden;margin-top:4px"><i style="display:block;height:100%;width:'+Math.round(v/x[5]*100)+'%;background:linear-gradient(90deg,#22c55e,#fbbf24)"></i></div><div class="sub" style="font-size:12px">'+v+' / '+x[5]+' · récompense : '+x[3]+' 💎</div></div></div>'});
+  return '<div class="card">'+h+'</div>'
+}
+function season(){
+  const d=nowD(),v=(d.getMonth()+1)*100+d.getDate();
+  if(v>=1201||v<=106)return ["noel","🎄 Saison de Noël",["❄️","🎄","⭐","🎁"]];
+  if(v>=1020&&v<=1102)return ["halloween","🎃 Saison d'Halloween",["🎃","🦇","👻","🕸️"]];
+  if(v>=320&&v<=620)return ["printemps","🌸 Saison du printemps",["🌸","🦋","🌼","🐝"]];
+  if(v>=621&&v<=905)return ["ete","☀️ Saison de l'été",["☀️","🌴","🍦","🏖️"]];
+  if(v>=906)return ["automne","🍂 Saison d'automne",["🍂","🍁","🌰","🍄"]];
+  return ["hiver","⛄ Saison d'hiver",["⛄","❄️","🧣","☃️"]]
+}
+function applySeason(){
+  const s=season();if(document.body.dataset.s===s[0])return;document.body.dataset.s=s[0];
+  let e=document.getElementById("seas");if(!e){e=document.createElement("div");e.id="seas";document.body.appendChild(e)}
+  e.innerHTML=Array.from({length:14},(_,i)=>'<span class="sn" style="left:'+(i*7.3+Math.random()*4)+'%;animation-duration:'+(9+Math.random()*9)+'s;animation-delay:-'+Math.random()*12+'s;font-size:'+(16+Math.random()*14)+'px">'+s[2][i%s[2].length]+'</span>').join("")
+}
+function dashHTML(){
+  const di0=dayIdx(),dl=S.tasks.filter(t=>t.days.includes(di0)),dd=dl.filter(t=>(S.done[today()]||[]).includes(t.id)).length,pc=(S.pending||[]).length;
+  const tiles='<div class="tiles"><div class="tile t1"><b>'+dd+'/'+dl.length+'</b><span>✅ Missions du jour</span></div><div class="tile t2"><b>'+S.robux+'</b><span>💎 Robux</span></div><div class="tile t3"><b>'+streakNow()+'</b><span>🔥 Jours de suite</span></div><div class="tile t4"><b>'+lvl()+'</b><span>⭐ Niveau</span></div></div>';
+  const ban=pc?'<div class="ban" onclick="pgo(\'valid\')">📨 '+pc+' mission'+(pc>1?'s':'')+' à valider ➜</div>':'';
+  const t=nowD(),days=[];for(let i=6;i>=0;i--){const d=new Date(t);d.setDate(d.getDate()-i);days.push(ds(d))}
+  const cnt=days.map(x=>S.history.filter(y=>y.type==="task"&&y.date===x).length),mx=Math.max(1,...cnt),L=["D","L","M","M","J","V","S"];
+  const g=days.map((x,i)=>'<div style="flex:1;text-align:center"><div style="height:70px;display:flex;align-items:flex-end"><div style="width:100%;height:'+Math.round(cnt[i]/mx*100)+'%;min-height:3px;background:linear-gradient(180deg,#6366f1,#ec4899);border-radius:6px"></div></div><div class="sub" style="font-size:12px">'+cnt[i]+'</div><div class="sub" style="font-size:12px">'+L[new Date(x+"T12:00:00").getDay()]+'</div></div>').join("");
+  const wk=S.history.filter(y=>days.includes(y.date)),gain=wk.filter(y=>y.type!=="buy"&&y.type!=="penalty").reduce((a,y)=>a+y.amount,0),spent=wk.filter(y=>y.type==="buy").reduce((a,y)=>a+y.amount,0),lost=wk.filter(y=>y.type==="penalty").reduce((a,y)=>a+y.amount,0);
+  let gm="";const gs=S.gs||{};const arr=Object.keys(gs).filter(k=>SUBJ[k]&&gs[k].n).map(k=>({k:k,n:gs[k].n,p:Math.round(gs[k].ok/(gs[k].n*5)*100)})).sort((a,b)=>a.p-b.p);
+  arr.forEach(x=>{gm+='<div class="row" style="padding:3px 0"><div class="grow">'+SUBJ[x.k][0]+' '+SUBJ[x.k][1]+' <span class="sub">('+x.n+' partie'+(x.n>1?'s':'')+')</span></div><b style="color:'+(x.p>=80?"#16a34a":x.p>=60?"#d97706":"#dc2626")+'">'+x.p+' %</b></div>'});
+  const st=S.streak||{};
+  return ban+tiles+'<div class="card"><div class="sub">Missions validées ces 7 derniers jours</div><div style="display:flex;gap:6px;margin-top:8px">'+g+'</div></div><div class="card"><div>💎 Gagnés : <b>'+gain+'</b> · 🛒 Dépensés : <b>'+spent+'</b> · 😴 XP perdus : <b>'+lost+'</b></div><div style="margin-top:6px">⭐ Niveau <b>'+lvl()+'</b> · 🔥 Série : <b>'+streakNow()+'</b> jour(s) (record '+(st.best||0)+') · 🎖️ Trophées : <b>'+(S.badges||[]).length+'/'+BADGES.length+'</b></div></div><div class="card"><div class="sub" style="margin-bottom:6px">Réussite aux mini-jeux (du plus difficile au plus facile)</div>'+(gm||'<div class="sub">Pas encore de partie jouée.</div>')+'</div>'
+}
+function exportData(){const b=new Blob([JSON.stringify(S,null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="hero-quest-sauvegarde-"+today()+".json";document.body.appendChild(a);a.click();a.remove();toast("📥 Sauvegarde téléchargée")}
+function importData(inp){
+  const f=inp.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||!Array.isArray(o.tasks))throw 0;if(!confirm("Remplacer toutes les données actuelles par cette sauvegarde ?"))return;S=norm(o);save();toast("📤 Sauvegarde restaurée ✅")}catch(e){fail("Fichier non valide")}};
+  r.readAsText(f)
+}
 function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",2000)}
 function defState(){return{built:[],tasks:[],gifts:[],done:{},history:[],xp:0,robux:0,avatar:{skin:0,hair:0,shirt:0,acc:0}}}
 function norm(d){const b=defState();d=Object.assign(b,d||{});d.avatar=Object.assign(b.avatar,d.avatar||{});["tasks","gifts","history"].forEach(k=>{if(!Array.isArray(d[k]))d[k]=[]});if(!d.done)d.done={};if(!Array.isArray(d.built))d.built=[];return d}
 function save(){ref.set(S)}
 function start(){
-  const cfg=localStorage.getItem("lq_cfg"),fam=localStorage.getItem("lq_fam");
+  const cfg=BUILTIN_CFG?JSON.stringify(BUILTIN_CFG):localStorage.getItem("lq_cfg");
   if(!cfg){return setupCfg()}
-  if(!fam){return setupFam()}
   try{ if(!firebase.apps.length)firebase.initializeApp(JSON.parse(cfg)); db=firebase.firestore();}catch(e){localStorage.removeItem("lq_cfg");return setupCfg("Configuration invalide. Réessaie.")}
+  const fam=localStorage.getItem("lq_fam");
+  if(!fam){return welcome()}
   ref=db.collection("liamquest").doc("fam_"+fam);
   $("#app").innerHTML='<div class="big center"><h2>Chargement…</h2></div>';
-  ref.onSnapshot(s=>{ if(!s.exists){S=defState();save()} else{S=norm(s.data());if(applyPenalty())save()} render() },e=>{$("#app").innerHTML='<div class="big"><div class="card"><div class="title">Connexion impossible</div><p class="sub">'+esc(e.message)+'</p><button class="o" onclick="resetAll()">Recommencer la configuration</button></div></div>'});
+  const tref=db.collection("liamquest").doc("t_"+fam);
+  const sync=()=>Promise.race([tref.set({t:firebase.firestore.FieldValue.serverTimestamp()}).then(()=>tref.get({source:"server"})).then(s=>{OFF=s.data().t.toMillis()-Date.now()}),new Promise(r=>setTimeout(r,4000))]).catch(()=>{});
+  const auth=firebase.auth?firebase.auth().signInAnonymously().catch(()=>{}):Promise.resolve();
+  auth.then(sync).then(()=>{
+    if(unsub)unsub();
+    unsub=ref.onSnapshot(s=>{
+      if(!s.exists){localStorage.removeItem("lq_fam");S=null;return welcome("Ce code famille n'existe pas. Vérifie-le ou crée un nouvel espace.")}
+      S=norm(s.data());
+      if(!S.child){S.child={name:"Liam"};S.pin=hpin(LEGACY_PIN);save()}
+      if(applyPenalty())save();
+      const pl=(S.pending||[]).length;if(ROLE==="parent"&&lastPend>=0&&pl>lastPend)notify("📨 Mission à valider",N()+" attend ta validation");lastPend=pl;
+      render()
+    },e=>{$("#app").innerHTML='<div class="big"><div class="card"><div class="title">Connexion impossible</div><p class="sub">'+esc(e.message)+'</p><button class="o" onclick="resetAll()">Recommencer la configuration</button></div></div>'})
+  })
 }
 function setupCfg(err){
   $("#app").innerHTML='<div class="big"><div class="card"><h2 style="margin-top:0">🔧 Configuration Firebase</h2>'+(err?'<p style="color:#dc2626;font-weight:700">'+esc(err)+'</p>':'')+'<p class="sub">Colle ici le texte copié depuis Firebase.</p><textarea id="cfg" placeholder="const firebaseConfig = {...}"></textarea><button class="g" onclick="saveCfg()">Enregistrer</button></div></div>';
@@ -450,11 +617,65 @@ function saveCfg(){
   if(!m)return setupCfg("Je ne trouve pas la configuration dans le texte collé.");
   try{const o=new Function("return "+m[0])();if(!o.apiKey||!o.projectId)throw 0;localStorage.setItem("lq_cfg",JSON.stringify(o));start()}catch(e){setupCfg("Le texte collé n'est pas correct.")}
 }
-function setupFam(){
-  $("#app").innerHTML='<div class="big"><div class="card center"><h2 style="margin-top:0">🏠 Code famille</h2><p class="sub">Choisis un code (au moins 4 caractères). Utilise le même sur tous les appareils.</p><input id="fam" placeholder="Code famille"><button class="g" onclick="saveFam()">Entrer</button></div></div>';
+function resetAll(){localStorage.removeItem("lq_cfg");localStorage.removeItem("lq_fam");localStorage.removeItem("lq_role");localStorage.removeItem("lq_kid");location.reload()}
+let OB={};
+function genCode(){const a="abcdefghjkmnpqrstuvwxyz23456789";let s="";for(let i=0;i<8;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
+function kidCode(){const cfg=BUILTIN_CFG?JSON.stringify(BUILTIN_CFG):localStorage.getItem("lq_cfg");return btoa(unescape(encodeURIComponent(JSON.stringify({c:JSON.parse(cfg),f:localStorage.getItem("lq_fam")}))))}
+function kidLink(){return location.origin+location.pathname+"#k="+encodeURIComponent(kidCode())}
+function copyKid(){const t=kidLink();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("📋 Lien copié")).catch(()=>prompt("Copie ce lien :",t))}
+function shareKid(){const t=kidLink();if(navigator.share)navigator.share({title:"Hero Quest",text:"Appareil de l'enfant",url:t}).catch(()=>{});else copyKid()}
+function applyKid(txt){
+  try{let c=String(txt).trim();const m=c.match(/#k=(.+)$/);if(m)c=m[1];c=decodeURIComponent(c);const o=JSON.parse(decodeURIComponent(escape(atob(c))));if(!o.c||!o.c.projectId||!o.f)throw 0;
+    localStorage.setItem("lq_cfg",JSON.stringify(o.c));localStorage.setItem("lq_fam",o.f);localStorage.setItem("lq_role","child");localStorage.setItem("lq_kid","1");ROLE="child";INSIDE=false;return true}catch(e){return false}
 }
-function saveFam(){const v=$("#fam").value.trim().toLowerCase().replace(/[^a-z0-9]/g,"");if(v.length<4)return fail("Code trop court");localStorage.setItem("lq_fam",v);start()}
-function resetAll(){localStorage.removeItem("lq_cfg");localStorage.removeItem("lq_fam");location.reload()}
+function obJoinKid(){if(!applyKid($("#kc").value))return fail("Code non valide");start()}
+function secretTap(){if(localStorage.getItem("lq_kid"))return;const n=Date.now();stp=(n-stt<1500)?stp+1:1;stt=n;if(stp>=5){stp=0;pinScreen('role')}}
+function welcome(err){
+  $("#app").innerHTML='<div class="big center"><div style="font-size:70px">🎮</div><h1>Bienvenue sur Hero Quest !</h1><p class="sub">Une aventure pour donner envie aux enfants de faire leurs missions à la maison, d\'apprendre et de s\'amuser.</p>'+(err?'<p style="color:#dc2626;font-weight:700">'+esc(err)+'</p>':'')+'<div class="card"><button class="g" style="width:100%;font-size:18px" onclick="obStart()">✨ Créer mon espace famille</button></div><div class="card"><div class="sub" style="margin-bottom:8px">J\'ai déjà un espace (créé sur un autre téléphone) :</div><input id="jc" placeholder="Code famille"><button class="p" style="width:100%" onclick="obJoin()">🔑 Rejoindre</button></div><div class="card"><div class="sub" style="margin-bottom:8px">📱 C\'est la tablette de l\'enfant ? Colle ici le lien ou le code reçu du parent :</div><input id="kc" placeholder="Lien ou code de l\'appareil enfant"><button class="g" style="width:100%" onclick="obJoinKid()">🧒 Connecter la tablette</button></div></div>'
+}
+function obJoin(){const v=$("#jc").value.trim().toLowerCase().replace(/[^a-z0-9]/g,"");if(v.length<4)return fail("Code trop court");localStorage.setItem("lq_fam",v);localStorage.removeItem("lq_role");ROLE=null;start()}
+function obStart(){OB={code:genCode(),pin:"",name:"",av:{skin:0,hair:0,shirt:0,acc:0}};ob1()}
+function obCard(step,title,body,back,next){return '<div class="big center"><div class="sub">Étape '+step+' / 3</div><h2 style="margin-top:4px">'+title+'</h2><div class="card">'+body+'</div><div style="display:flex;gap:8px"><button class="l" style="flex:1" onclick="'+back+'">⬅️ Retour</button><button class="g" style="flex:2" onclick="'+next[0]+'">'+next[1]+'</button></div></div>'}
+function ob1(){
+  $("#app").innerHTML=obCard(1,"👨‍👩‍👧 Toi, le parent",'<div class="sub">Ton code famille (à noter, il servira pour connecter l\'appareil de l\'enfant) :</div><div style="font-size:30px;font-weight:900;letter-spacing:3px;margin:8px 0">'+OB.code+'</div><button class="l" onclick="OB.code=genCode();ob1()">🔄 Un autre code</button><div class="sub" style="margin:14px 0 6px">Choisis ton code secret à 4 chiffres (pour entrer côté parent) :</div><input id="op" type="password" inputmode="numeric" maxlength="4" placeholder="••••" value="'+OB.pin+'">',"welcome()",["obNext1()","Suivant ➡️"])
+}
+function obNext1(){const p=$("#op").value.trim();if(!/^\d{4}$/.test(p))return fail("4 chiffres, s'il te plaît");OB.pin=p;ob2()}
+function ob2(){
+  $("#app").innerHTML=obCard(2,"🧒 Le prénom de l'enfant",'<div class="sub" style="margin-bottom:8px">Comment s\'appelle le joueur ou la joueuse ?</div><input id="on" maxlength="15" placeholder="Prénom" value="'+esc(OB.name)+'">',"ob1()",["obNext2()","Suivant ➡️"])
+}
+function obNext2(){const n=$("#on").value.trim().slice(0,15);if(!n)return fail("Écris un prénom");OB.name=n;ob3()}
+function ob3(){
+  const a=OB.av,row=(k,arr,lab)=>'<div class="sub" style="margin:6px 0">'+lab+'</div><div class="chips" style="justify-content:center">'+arr.map((c,i)=>PRICE[k]&&PRICE[k][i]?'':'<button class="opt '+(a[k]===i?"on":"")+'" style="background:'+c+'" onclick="OB.av.'+k+'='+i+';ob3()"></button>').join("")+'</div>';
+  $("#app").innerHTML=obCard(3,"🎨 Crée le personnage de "+esc(OB.name),'<div class="av">'+avatarSVG(a,150)+'</div>'+row("skin",SKIN,"Peau")+row("hair",HAIR,"Cheveux")+row("shirt",SHIRT,"T-shirt")+'<div class="sub" style="margin-top:8px">Tu pourras gagner d\'autres looks plus tard 😉</div>',"ob2()",["obFinish()","Commencer 🚀"])
+}
+function obFinish(){
+  const mk=c=>db.collection("liamquest").doc("fam_"+c);
+  Promise.resolve(firebase.auth?firebase.auth().signInAnonymously().catch(()=>{}):0).then(()=>mk(OB.code).get()).then(s=>{
+    if(s.exists)OB.code=genCode();
+    const st=defState();st.child={name:OB.name};st.pin=hpin(OB.pin);st.avatar=Object.assign({},OB.av);st.lastCheck=today();
+    return mk(OB.code).set(st)
+  }).then(()=>{localStorage.setItem("lq_fam",OB.code);localStorage.removeItem("lq_role");ROLE=null;start()}).catch(e=>fail("Impossible de créer l'espace"))
+}
+function roleScreen(){
+  $("#app").innerHTML='<div class="big center"><div style="font-size:60px">📱</div><h2>Qui utilise cet appareil ?</h2><div class="card"><button class="g" style="width:100%;font-size:20px" onclick="setRole(\'child\')">🧒 '+esc(N())+'</button><div class="sub" style="margin-top:6px">Missions, jeux, boutique et village.</div></div><div class="card"><button class="p" style="width:100%;font-size:20px" onclick="pinScreen(\'role\')">👨‍👩‍👦 Un parent</button><div class="sub" style="margin-top:6px">Suivi, tâches, cadeaux et réglages (code secret demandé).</div></div></div>'
+}
+function setRole(r){INSIDE=(r==='child')?false:INSIDE;ROLE=r;localStorage.setItem("lq_role",r);parentOK=(r==="parent");tab="missions";ptab="dash";render();window.scrollTo(0,0)}
+function loginScreen(){
+  const hr=nowD().getHours(),g=hr<12?"Bonjour":hr<18?"Bon après-midi":"Bonsoir",d=today(),di=dayIdx();
+  const list=S.tasks.filter(t=>t.days.includes(di)),left=list.filter(t=>!(S.done[d]||[]).includes(t.id)).length,sn=streakNow();
+  $("#app").innerHTML='<div class="big center"><div style="font-weight:900;font-size:20px;color:#4338ca">⚔️ Hero Quest</div><div style="animation:bounce 2s ease-in-out infinite;margin-top:10px" onclick="enterGame()">'+avatarSVG(S.avatar,210)+'</div><h1 style="margin:6px 0 2px" onclick="secretTap()">'+g+' '+esc(N())+' !</h1><div class="sub">⭐ Niveau '+lvl()+' · '+lvTitle(lvl())[2]+' '+lvTitle(lvl())[1]+(sn?' · 🔥 '+sn+' jour'+(sn>1?'s':''):'')+'</div><div class="card" style="margin-top:14px">'+(left?'Il te reste <b>'+left+'</b> mission'+(left>1?'s':'')+' aujourd\'hui 🎯':list.length?'Toutes tes missions sont faites, bravo ! 🏆':'Pas de mission aujourd\'hui 😎')+'</div><button class="g" style="width:100%;font-size:22px;padding:16px" onclick="enterGame()">▶️ C\'est parti !</button></div>'
+}
+let stp=0,stt=0;
+function enterGame(){INSIDE=true;sfx("level");render();window.scrollTo(0,0)}
+function pinScreen(mode){
+  $("#app").innerHTML='<div class="big center"><div style="font-size:50px">🔒</div><h2>Espace parent</h2><div class="sub" style="margin-bottom:8px">Pour '+esc(N())+'</div><div class="card"><input id="pc" type="password" inputmode="numeric" maxlength="4" placeholder="Code secret"><button class="g" style="width:100%" onclick="chkPin(\''+mode+'\')">Entrer</button></div><button class="l" onclick="setRole(\'child\')">🧒 Je suis '+esc(N())+'</button></div>'
+}
+function chkPin(mode){
+  const lk=+localStorage.getItem("lq_lock")||0;if(Date.now()<lk)return fail("Trop d'essais. Réessaie dans "+Math.ceil((lk-Date.now())/60000)+" min");
+  if(hpin($("#pc").value.trim())===S.pin){localStorage.removeItem("lq_pf");if(mode==="role")setRole("parent");else{parentOK=true;render()}}
+  else{let c=(+localStorage.getItem("lq_pf")||0)+1;if(c>=5){localStorage.setItem("lq_lock",Date.now()+300000);c=0}localStorage.setItem("lq_pf",c);fail("Code incorrect")}
+}
+function chRole(){localStorage.removeItem("lq_role");ROLE=null;parentOK=false;render()}
 const lvl=()=>Math.floor(S.xp/100)+1;
 function avatarSVG(a,size){
   const s=SKIN[a.skin],h=HAIR[a.hair],c=SHIRT[a.shirt],x=ACC[a.acc];
@@ -462,49 +683,104 @@ function avatarSVG(a,size){
 }
 function render(){
   if(!S)return;
-  if(!window._lb){window._lb=1;if(checkLvlBonus()||checkBadges())save();window._lb=0}
+  if(!ROLE)return roleScreen();
+  if(ROLE==="parent"&&!parentOK)return pinScreen("relaunch");
+  document.body.classList.toggle("parent",ROLE==="parent");
+  if(ROLE==="child"&&!INSIDE)return loginScreen();
+  if(ROLE==="child"&&!window._lb){window._lb=1;if(checkLvlBonus()||checkBadges()||checkCh())save();window._lb=0}
+  if(ROLE==="child"&&INSIDE&&(S.news||[]).length)setTimeout(showNews,300);
   const into=S.xp%100;
-  let h='<header><div class="hero"><div>'+avatarSVG(S.avatar,70)+'</div><div class="grow"><h1>Liam Quest</h1><span class="pill" onclick="openLevels()" style="cursor:pointer">⭐ Niveau '+lvl()+' · '+lvTitle(lvl())[2]+' '+lvTitle(lvl())[1]+' ▸</span><span class="pill">💎 '+S.robux+' Robux</span>'+((S.built.includes(BUILD.length-1)&&lvl()>=BUILD[BUILD.length-1][2])?'<span class="pill">👑 Maître du village</span>':'')+'<div class="bar"><i style="width:'+into+'%"></i></div><small>'+into+' / 100 XP</small></div></div></header><main>';
-  if(tab==="missions")h+=vMissions();
-  if(tab==="avatar")h+=vAvatar();
-  if(tab==="shop")h+=vShop();
-  if(tab==="village")h+=vVillage();
-  if(tab==="games")h+=vGames();
-  if(tab==="parents")h+=vParents();
-  h+='</main><nav>'+[["missions","🎯","Missions"],["avatar","🧑","Avatar"],["village","🏘️","Village"],["games","🎮","Jeux"],["shop","🛒","Boutique"],["parents","👨‍👩‍👦","Parents"]].map(t=>'<button class="'+(tab===t[0]?"on":"")+'" onclick="go(\''+t[0]+'\')"><span>'+t[1]+'</span>'+t[2]+((t[0]==="parents"&&(S.alerts||[]).length)?" 🔴":"")+'</button>').join("")+'</nav>';
+  let h='<header><div class="hero"><div>'+avatarSVG(S.avatar,70)+'</div><div class="grow"><h1>⚔️ Hero Quest</h1><div style="font-weight:700;margin-top:2px">'+esc(N())+'</div><span class="pill" onclick="openLevels()" style="cursor:pointer">⭐ Niveau '+lvl()+' · '+lvTitle(lvl())[2]+' '+lvTitle(lvl())[1]+' ▸</span><span class="pill">💎 '+S.robux+' Robux</span>'+flames()+'<span class="pill" style="font-size:12px">'+season()[1]+'</span>'+((S.built.includes(BUILD.length-1)&&lvl()>=BUILD[BUILD.length-1][2])?'<span class="pill">👑 Maître du village</span>':'')+'<div class="bar"><i style="width:'+into+'%"></i></div><small>'+into+' / 100 XP</small></div></div></header><main>';
+  if(ROLE==="parent")h='<header><div class="phero"><div class="pav">'+avatarSVG(S.avatar,62)+'</div><div class="grow"><div style="font-size:14px;opacity:.95">⚔️ Hero Quest · Espace parent</div><h1 style="font-size:22px">L\'aventure de '+esc(N())+'</h1><small>'+lvTitle(lvl())[2]+' '+lvTitle(lvl())[1]+' · niveau '+lvl()+'</small></div></div></header><main>';
+  let nav;
+  if(ROLE==="parent"){h+=vParentArea();nav=PT.map(t=>[t[0],t[1],t[2]]);}
+  else{
+    if(tab==="missions")h+=vMissions();
+    if(tab==="avatar")h+=vAvatar();
+    if(tab==="shop")h+=vShop();
+    if(tab==="village")h+=vVillage();
+    if(tab==="games")h+=vGames();
+    nav=[["missions","🎯","Missions"],["avatar","🧑","Avatar"],["village","🏘️","Village"],["games","🎮","Jeux"],["shop","🛒","Boutique"]];
+  }
+  const cur=ROLE==="parent"?ptab:tab;
+  h+='</main><nav>'+nav.map(t=>'<button class="'+(cur===t[0]?"on":"")+'" onclick="'+(ROLE==="parent"?"pgo":"go")+'(\''+t[0]+'\')"><span>'+t[1]+'</span>'+t[2]+bdg(t[0])+'</button>').join("")+'</nav>';
+  applySeason();
   const y=window.scrollY;$("#app").innerHTML=h;window.scrollTo(0,y);
 }
-function go(t){tab=t;if(t!=="parents")parentOK=false;render();window.scrollTo(0,0)}
+function go(t){if(t==="parents")return;tab=t;render();window.scrollTo(0,0)}
+function pgo(t){ptab=t;render();window.scrollTo(0,0)}
 function vMissions(){
   const d=today(),di=dayIdx(),dn=S.done[d]||[];
   const list=S.tasks.filter(t=>t.days.includes(di));
   const nb=list.filter(t=>dn.includes(t.id)).length,pc=list.length?Math.round(nb/list.length*100):0,nextXP=100-(S.xp%100);
-  let h='<h2>Missions du jour</h2>';
+  let h=chestHTML()+det("ch","🎯 Défis de la semaine",chHTML(),0)+'<h2>Missions du jour</h2>';
   if(list.length)h+='<div class="prog"><b>'+(nb===list.length?"🏆 Journée parfaite !":nb>=Math.ceil(list.length/2)?"💪 Super, continue !":"⚠️ Fais au moins la moitié des missions pour ne pas perdre d\'XP")+'</b><div class="pb"><i style="width:'+pc+'%"></i></div><div class="sub" style="margin-top:6px">'+nb+' / '+list.length+' missions · encore '+nextXP+' XP pour le niveau '+(lvl()+1)+' ⭐</div></div>';
   if(!list.length)h+='<div class="card center sub">Aucune mission aujourd\'hui. Les parents peuvent en ajouter 😊</div>';
-  list.forEach(t=>{const ok=dn.includes(t.id);h+='<div class="card row '+(ok?"done":"")+'"><div class="emo">'+esc(t.emoji||"✅")+'</div><div class="grow"><div class="title">'+esc(t.name)+'</div><div class="sub">+'+t.reward+' Robux · +'+t.reward*10+' XP</div></div>'+(ok?'<span style="font-size:28px">✅</span>':'<button class="g" onclick="doTask(\''+t.id+'\')">Fait !</button>')+'</div>'});
+  list.forEach(t=>{const ok=dn.includes(t.id),pend=(S.pending||[]).some(p=>p.taskId===t.id&&p.date===d);h+='<div class="card row '+(ok?"done":"")+'"><div class="emo">'+esc(t.emoji||"✅")+'</div><div class="grow"><div class="title">'+esc(t.name)+'</div><div class="sub">+'+t.reward+' Robux · +'+t.reward*10+' XP</div></div>'+(ok?'<span style="font-size:28px">✅</span>':pend?'<span class="pill" style="background:#fef3c7;color:#92400e">⏳ En attente</span>':'<button class="g" onclick="doTask(\''+t.id+'\')">Fait !</button>')+'</div>'});
   return h;
 }
-let lastEv=null;
+let lastEv=null,lastPend=-1;
 document.addEventListener("click",e=>{lastEv=e},true);
+const hm=()=>nowD().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
 function doTask(id){
   const t=S.tasks.find(x=>x.id===id),d=today();if(!t)return;
   S.done[d]=S.done[d]||[];if(S.done[d].includes(id))return;
   const x=lastEv?lastEv.clientX:150,y=lastEv?lastEv.clientY:300;
-  const before=lvl();S.done[d].push(id);S.st=S.st||{};S.st.tasks=(S.st.tasks||0)+1;S.robux+=t.reward;S.xp+=t.reward*10;
-  S.history.unshift({id:uid(),type:"task",taskId:id,date:d,time:new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),name:t.name,emoji:t.emoji||"✅",amount:t.reward});
-  S.history=S.history.slice(0,200);save();
+  if(S.needVal){
+    S.pending=S.pending||[];if(S.pending.some(p=>p.taskId===id&&p.date===d))return;
+    S.pending.push({id:uid(),taskId:id,date:d,time:hm()});save();
+    burst(x,y,["📨","⏳"],6);floatText(x,y-20,"Envoyé aux parents 📨");sfx("ok");return
+  }
+  const r=grant(id,d);
   burst(x,y,["💎","⭐","✨","🪙"],14);confetti(30);floatText(x,y-20,"+"+t.reward+" 💎 +"+t.reward*10+" XP");
-  const di=dayIdx(),list=S.tasks.filter(k=>k.days.includes(di)),all=list.length&&list.every(k=>S.done[d].includes(k.id));
-  if(all&&!(S.perfDays||[]).includes(d)){S.perfDays=(S.perfDays||[]).concat([d]);inc("perfect")}
-  if(lvl()>before){setTimeout(()=>overlay("up","⬆️","NIVEAU "+lvl()+" !","Tu deviens plus fort, Liam ! Regarde si un nouveau bâtiment est débloqué dans ton village 🏘️",["⭐","🎉","✨","🏆"],"win"),500)}
-  else if(all){setTimeout(()=>overlay("up","🏆","TOUTES LES MISSIONS !","Journée parfaite, Liam ! Tu es un vrai champion 💪",["🎉","⭐","🏆","💎"],"win"),500)}
+  if(r.up){setTimeout(()=>overlay("up","⬆️","NIVEAU "+lvl()+" !","Tu deviens plus fort, "+N()+" ! Regarde si un nouveau bâtiment est débloqué dans ton village 🏘️",["⭐","🎉","✨","🏆"],"win"),500)}
+  else if(r.all){setTimeout(()=>overlay("up","🏆","TOUTES LES MISSIONS !","Journée parfaite, "+N()+" ! Tu es un vrai champion 💪",["🎉","⭐","🏆","💎"],"win"),500)}
   else sfx("ok");
+}
+function grant(id,d){
+  const t=S.tasks.find(x=>x.id===id),before=lvl();
+  S.done[d]=S.done[d]||[];S.done[d].push(id);S.st=S.st||{};S.st.tasks=(S.st.tasks||0)+1;wc().tasks++;streakTick();S.robux+=t.reward;S.xp+=t.reward*10;
+  S.history.unshift({id:uid(),type:"task",taskId:id,date:d,time:hm(),name:t.name,emoji:t.emoji||"✅",amount:t.reward});
+  S.history=S.history.slice(0,200);save();
+  const di=(new Date(d+"T12:00:00").getDay()+6)%7,list=S.tasks.filter(k=>k.days.includes(di)),all=list.length&&list.every(k=>S.done[d].includes(k.id));
+  if(all&&!(S.perfDays||[]).includes(d)){S.perfDays=(S.perfDays||[]).concat([d]);wc().perfect++;inc("perfect")}
+  return{up:lvl()>before,all:all}
+}
+function validate(pid){
+  const p=(S.pending||[]).find(x=>x.id===pid);if(!p)return;S.pending=S.pending.filter(x=>x.id!==pid);
+  const t=S.tasks.find(x=>x.id===p.taskId);if(!t||(S.done[p.date]||[]).includes(t.id)){save();return}
+  const r=grant(t.id,p.date);S.news=(S.news||[]).concat([{id:uid(),ok:1,name:t.name,reward:t.reward,up:r.up,all:r.all}]);save();sfx("valid");toast("✅ Mission validée")
+}
+function refuse(pid){
+  const p=(S.pending||[]).find(x=>x.id===pid);if(!p)return;const t=S.tasks.find(x=>x.id===p.taskId);
+  S.pending=S.pending.filter(x=>x.id!==pid);S.news=(S.news||[]).concat([{id:uid(),ok:0,name:t?t.name:"une mission"}]);save();toast("↩️ Renvoyée à refaire")
+}
+function validateAll(){(S.pending||[]).slice().forEach(p=>validate(p.id))}
+function togVal(){S.needVal=!S.needVal;save();toast(S.needVal?"✅ Validation activée":"Validation désactivée")}
+function bdg(k){const a=(S.alerts||[]).length,p=(S.pending||[]).length;return((k==="parents"&&(a||p))||(k==="alerts"&&a)||(k==="valid"&&p))?" 🔴":""}
+function notify(t,b){
+  try{if("Notification" in window&&Notification.permission==="granted"&&navigator.serviceWorker)navigator.serviceWorker.ready.then(r=>r.showNotification(t,{body:b,icon:"icon-192.png",badge:"icon-192.png",vibrate:[200,100,200]}))}catch(e){}
+  if(navigator.vibrate)navigator.vibrate([150,80,150]);toast(t)
+}
+function askNotif(){if(!("Notification" in window))return fail("Sur iPhone/iPad : ajoute d'abord l'application à l'écran d'accueil, puis rouvre-la");Notification.requestPermission().then(p=>{toast(p==="granted"?"🔔 Notifications activées":"Notifications refusées");render()})}
+function showNews(){
+  const n=S.news||[];if(!n.length)return;S.news=[];save();
+  n.forEach((x,i)=>setTimeout(()=>{
+    if(x.ok){notify("✅ Mission validée",x.name);overlay(x.up?"up":"buy",x.up?"⬆️":"✅",x.up?"NIVEAU "+lvl()+" !":"MISSION VALIDÉE !",esc(x.name)+"<br>+"+x.reward+" 💎 +"+x.reward*10+" XP"+(x.all?"<br>🏆 Journée parfaite !":""),["⭐","🎉","💎","✨"],x.up?"win":"valid")}
+    else{notify("↩️ À refaire",x.name);fail("Les parents te demandent de refaire : "+x.name)}
+  },i*1800))
+}
+function pValid(){
+  const p=S.pending||[];let h='<h2>✅ Missions à valider</h2>';
+  if(!p.length)return h+'<div class="card center sub">Rien à valider pour le moment 🎉</div>';
+  if(p.length>1)h+='<button class="g" style="width:100%;margin-bottom:10px" onclick="validateAll()">✅ Tout valider ('+p.length+')</button>';
+  p.forEach(x=>{const t=S.tasks.find(k=>k.id===x.taskId);if(!t)return;h+='<div class="card"><div class="row"><div class="emo">'+esc(t.emoji||"✅")+'</div><div class="grow"><div class="title">'+esc(t.name)+'</div><div class="sub">'+x.date.split("-").reverse().join("/")+' '+(x.time||"")+' · +'+t.reward+' Robux</div></div></div><div style="display:flex;gap:8px;margin-top:10px"><button class="r" style="flex:1" onclick="refuse(\''+x.id+'\')">❌ À refaire</button><button class="g" style="flex:2" onclick="validate(\''+x.id+'\')">✅ Valider</button></div></div>'});
+  return h
 }
 function vAvatar(){
   const a=S.avatar;
   const row=(k,arr,lab)=>'<div class="sub" style="margin:6px 0">'+lab+'</div><div class="chips">'+arr.map((c,i)=>'<button class="opt '+(a[k]===i?"on":"")+'" style="background:'+c+'" onclick="setAv(\''+k+'\','+i+')">'+(owned(k,i)?"":'<span class="lk">🔒</span>')+'</button>').join("")+'</div>';
-  return '<h2>Mon avatar</h2><div class="card"><div class="av">'+avatarSVG(a,180)+'</div>'+row("skin",SKIN,"Peau")+row("hair",HAIR,"Cheveux (🔒 = à acheter)")+row("shirt",SHIRT,"T-shirt (🔒 = à acheter)")+'<div class="sub" style="margin:6px 0">Accessoire</div><div class="chips">'+ACC.map((c,i)=>'<button class="l" style="'+(a.acc===i?"outline:4px solid var(--purple)":"")+'" onclick="setAv(\'acc\','+i+')">'+(c||"Aucun")+(owned("acc",i)?"":" 🔒")+'</button>').join("")+'</div></div>'+badgesHTML();
+  return '<h2>Mon avatar</h2><div class="card"><div class="av">'+avatarSVG(a,180)+'</div>'+row("skin",SKIN,"Peau")+row("hair",HAIR,"Cheveux (🔒 = à acheter)")+row("shirt",SHIRT,"T-shirt (🔒 = à acheter)")+'<div class="sub" style="margin:6px 0">Accessoire</div><div class="chips">'+ACC.map((c,i)=>'<button class="l" style="'+(a.acc===i?"outline:4px solid var(--purple)":"")+'" onclick="setAv(\'acc\','+i+')">'+(c||"Aucun")+(owned("acc",i)?"":" 🔒")+'</button>').join("")+'</div></div>'+det("bd","🎖️ Mes trophées ("+(S.badges||[]).length+"/"+BADGES.length+")",badgesHTML().replace(/<h2>[^<]*<\/h2>/,""),0);
 }
 function setAv(k,i){if(k!=="skin"&&!owned(k,i))return buyItem(k,i);S.avatar[k]=i;save()}
 function vVillage(){
@@ -515,8 +791,8 @@ function vVillage(){
   return h+'</div></div>';
 }
 function build(i){if(lvl()<BUILD[i][2]||S.built.includes(i))return;S.built.push(i);
-  if(i===BUILD.length-1&&!S.bonusDragon){S.bonusDragon=true;S.robux+=50;S.history.unshift({id:uid(),type:"bonus",date:today(),time:new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),name:"Récompense spéciale : Repaire du dragon",emoji:"🐉",amount:50});save();celebrate();return}
-  save();overlay("up",BUILD[i][0],esc(BUILD[i][1]).toUpperCase()+" CONSTRUIT !","Ton village grandit, Liam ! 🏘️",["🏗️","🎉","⭐","✨"],"level")}
+  if(i===BUILD.length-1&&!S.bonusDragon){S.bonusDragon=true;S.robux+=50;S.history.unshift({id:uid(),type:"bonus",date:today(),time:nowD().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),name:"Récompense spéciale : Repaire du dragon",emoji:"🐉",amount:50});save();celebrate();return}
+  save();overlay("up",BUILD[i][0],esc(BUILD[i][1]).toUpperCase()+" CONSTRUIT !","Ton village grandit, "+N()+" ! 🏘️",["🏗️","🎉","⭐","✨"],"level")}
 function vShop(){
   let h='<h2>Boutique</h2>';
   if(!S.gifts.length)h+='<div class="card center sub">La boutique est vide pour le moment 🎁</div>';
@@ -531,22 +807,53 @@ function buy(id){
   const g=S.gifts.find(x=>x.id===id);if(!g)return;
   if(S.robux<g.price)return fail("Pas assez de Robux 💎");
   if(!confirm("Acheter « "+g.name+" » pour "+g.price+" Robux ?"))return;
-  inc("buys");S.robux-=g.price;S.history.unshift({id:uid(),type:"buy",date:today(),time:new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),name:g.name,emoji:"🎁",amount:g.price});save();overlay("buy","🎁","CADEAU DÉBLOQUÉ !","Tu as obtenu : "+esc(g.name)+" 🎉<br>Montre cet écran à tes parents !",["🎁","🎉","💎","✨"],"win");
+  inc("buys");S.robux-=g.price;S.history.unshift({id:uid(),type:"buy",date:today(),time:nowD().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}),name:g.name,emoji:"🎁",amount:g.price});save();overlay("buy","🎁","CADEAU DÉBLOQUÉ !","Tu as obtenu : "+esc(g.name)+" 🎉<br>Montre cet écran à tes parents !",["🎁","🎉","💎","✨"],"win");
 }
 let nd=[0,1,2,3,4,5,6];
+const PT=[["dash","📊","Suivi"],["valid","✅","Valider"],["tasks","📋","Tâches"],["gifts","🎁","Cadeaux"],["alerts","🚨","Alertes"],["more","⚙️","Réglages"]];
 function vParents(){
-  if(!parentOK)return '<h2>Espace parents</h2><div class="card center"><p class="sub">Entre le code parent</p><input id="pc" type="password" inputmode="numeric" placeholder="Code"><button class="g" onclick="checkP()">Entrer</button></div>';
-  let h=alertsHTML()+'<h2>Nouvelle tâche</h2><div class="card"><input id="tn" placeholder="Nom de la tâche (ex : Nourrir le chat)"><input id="te" placeholder="Emoji (facultatif)"><select id="tr">'+[1,2,3,5,10].map(n=>'<option value="'+n+'">+'+n+' Robux</option>').join("")+'</select><div class="days">'+DAYS.map((d,i)=>'<button class="day '+(nd.includes(i)?"on":"")+'" onclick="togDay('+i+')">'+d+'</button>').join("")+'</div><div class="chips"><button class="l" onclick="setDays([0,1,2,3,4,5,6])">Tous les jours</button><button class="l" onclick="setDays([0,1,3,4])">École</button><button class="l" onclick="setDays([5,6])">Week-end</button></div><button class="g" onclick="addTask()">Ajouter</button></div>';
-  h+='<h2>Tâches</h2>';S.tasks.forEach(t=>{h+='<div class="card row"><div class="emo">'+esc(t.emoji||"✅")+'</div><div class="grow"><div class="title">'+esc(t.name)+'</div><div class="sub">+'+t.reward+' Robux · '+t.days.map(i=>DAYS[i]).join(" ")+'</div></div><button class="r" onclick="delTask(\''+t.id+'\')">🗑</button></div>'});
-  h+='<h2>Nouveau cadeau</h2><div class="card"><div class="sub" style="margin-bottom:8px">Ex : dormir chez un copain. Il apparaît dans la boutique de Liam.</div><input id="gn" placeholder="Nom du cadeau"><input id="gp" type="number" inputmode="numeric" min="1" placeholder="Prix en Robux"><button class="g" onclick="addGift()">Ajouter</button></div>';
-  h+='<h2>Cadeaux</h2>';S.gifts.forEach(g=>{h+='<div class="card row"><div class="emo">🎁</div><div class="grow"><div class="title">'+esc(g.name)+'</div><div class="sub">💎 '+g.price+' Robux</div></div><button class="r" onclick="delGift(\''+g.id+'\')">🗑</button></div>'});
-  h+='<h2>Historique</h2>';
-  if(!S.history.length)h+='<div class="card center sub">Rien pour le moment.</div>';
-  S.history.slice(0,60).forEach(x=>{h+='<div class="card row"><div class="emo">'+esc(x.emoji||"✅")+'</div><div class="grow"><div class="title">'+esc(x.name)+'</div><div class="sub">'+(x.type==="penalty"?"Perdu · −"+x.amount+" XP":(x.type==="buy"?"Acheté · −":x.type==="bonus"?"Bonus · +":"Validée · +")+x.amount+" Robux")+' · '+x.date.split("-").reverse().join("/")+' '+(x.time||"")+'</div></div>'+(x.type==="task"?'<button class="o" onclick="undo(\''+x.id+'\')">Annuler</button>':'')+'</div>'});
-  h+='<div class="card center"><button class="l" onclick="resetAll()">Changer de famille / configuration</button></div>';
-  return h;
+  if(!parentOK)return '<h2>Espace parents</h2><div class="card center"><p class="sub">Entre le code secret</p><input id="pc" type="password" inputmode="numeric" maxlength="4" placeholder="Code"><button class="g" onclick="checkP()">Entrer</button></div>';
+  return '<div class="chips" style="margin-top:10px">'+PT.map(t=>'<button class="'+(ptab===t[0]?"p":"l")+'" onclick="pgo(\''+t[0]+'\')">'+t[1]+' '+t[2]+bdg(t[0])+'</button>').join("")+'</div>'+vParentArea()
 }
-function checkP(){if($("#pc").value===PARENT_CODE){parentOK=true;render()}else fail("Code incorrect")}
+function vParentArea(){
+  if(ptab==="valid")return pValid();
+  if(ptab==="tasks")return pTasks();
+  if(ptab==="gifts")return pGifts();
+  if(ptab==="alerts")return alertsHTML();
+  if(ptab==="more")return pMore();
+  return '<h2>📊 Suivi de '+esc(N())+'</h2>'+dashHTML()+det("ph","📜 Historique récent",histHTML(),0)
+}
+function pTasks(){
+  let h='<h2>➕ Nouvelle tâche</h2><div class="card"><input id="tn" placeholder="Nom de la tâche (ex : Nourrir le chat)"><input id="te" placeholder="Emoji (facultatif)"><select id="tr">'+[1,2,3,5,10].map(n=>'<option value="'+n+'">+'+n+' Robux</option>').join("")+'</select><div class="days">'+DAYS.map((d,i)=>'<button class="day '+(nd.includes(i)?"on":"")+'" onclick="togDay('+i+')">'+d+'</button>').join("")+'</div><div class="chips"><button class="l" onclick="setDays([0,1,2,3,4,5,6])">Tous les jours</button><button class="l" onclick="setDays([0,1,3,4])">École</button><button class="l" onclick="setDays([5,6])">Week-end</button></div><button class="g" onclick="addTask()">Ajouter</button></div><h2>📋 Tâches</h2>';
+  if(!S.tasks.length)h+='<div class="card center sub">Aucune tâche pour le moment.</div>';
+  S.tasks.forEach(t=>{h+='<div class="card row"><div class="emo">'+esc(t.emoji||"✅")+'</div><div class="grow"><div class="title">'+esc(t.name)+'</div><div class="sub">+'+t.reward+' Robux · '+t.days.map(i=>DAYS[i]).join(" ")+'</div></div><button class="r" onclick="delTask(\''+t.id+'\')">🗑</button></div>'});
+  return h
+}
+function pGifts(){
+  let h='<h2>➕ Nouveau cadeau</h2><div class="card"><div class="sub" style="margin-bottom:8px">Ex : dormir chez un copain, une sortie. Il apparaît dans la boutique de '+esc(N())+'.</div><input id="gn" placeholder="Nom du cadeau"><input id="gp" type="number" inputmode="numeric" min="1" placeholder="Prix en Robux"><button class="g" onclick="addGift()">Ajouter</button></div><h2>🎁 Cadeaux</h2>';
+  if(!S.gifts.length)h+='<div class="card center sub">Aucun cadeau pour le moment.</div>';
+  S.gifts.forEach(g=>{h+='<div class="card row"><div class="emo">🎁</div><div class="grow"><div class="title">'+esc(g.name)+'</div><div class="sub">💎 '+g.price+' Robux</div></div><button class="r" onclick="delGift(\''+g.id+'\')">🗑</button></div>'});
+  return h
+}
+function histHTML(){
+  let h='';if(!S.history.length)h+='<div class="card center sub">Rien pour le moment.</div>';
+  S.history.slice(0,60).forEach(x=>{h+='<div class="card row"><div class="emo">'+esc(x.emoji||"✅")+'</div><div class="grow"><div class="title">'+esc(x.name)+'</div><div class="sub">'+(x.type==="penalty"?"Perdu · −"+x.amount+" XP":(x.type==="buy"?"Acheté · −":x.type==="bonus"?"Bonus · +":"Validée · +")+x.amount+" Robux")+' · '+x.date.split("-").reverse().join("/")+' '+(x.time||"")+'</div></div>'+(x.type==="task"?'<button class="o" onclick="undo(\''+x.id+'\')">Annuler</button>':'')+'</div>'});
+  return h
+}
+function pMore(){
+  const fam=localStorage.getItem("lq_fam")||"";
+  return '<h2>⚙️ Réglages</h2><div class="card"><div class="title">Prénom du joueur</div><input id="cn" maxlength="15" value="'+esc(N())+'"><button class="g" onclick="saveChild()">Enregistrer</button></div>'
+  +'<div class="card"><div class="title">Code famille</div><div style="font-size:26px;font-weight:900;letter-spacing:2px;margin:6px 0">'+esc(fam)+'</div><div class="sub">À entrer sur l\'appareil de l\'enfant pour rejoindre l\'espace. Ne le partage qu\'avec ta famille.</div></div>'
+  +'<div class="card"><div class="title">Code secret parent</div><input id="np" type="password" inputmode="numeric" maxlength="4" placeholder="Nouveau code (4 chiffres)"><button class="o" onclick="savePin()">Changer le code</button></div>'
+  +'<div class="card center"><div class="title">💾 Sauvegarde</div><button class="g" onclick="exportData()">📥 Télécharger une sauvegarde</button><div class="sub" style="margin:8px 0">Pour restaurer :</div><label style="display:inline-block;padding:10px 16px;border-radius:14px;background:#ede9fe;font-weight:700">📤 Choisir un fichier<input type="file" accept=".json,application/json" style="display:none" onchange="importData(this)"></label></div>'
+  +'<div class="card"><div class="title">📲 Installer comme une application</div><div class="sub" style="margin:6px 0">🍎 <b>iPhone / iPad</b> (Safari) : appuie sur le bouton Partager, puis « Sur l\'écran d\'accueil ».<br>🤖 <b>Android</b> (Chrome) : menu ⋮ puis « Installer l\'application » ou « Ajouter à l\'écran d\'accueil ».</div></div><div class="card"><div class="title">📲 Tablette de l\'enfant</div><div class="sub" style="margin:6px 0">Envoie ce lien à la tablette : elle sera connectée automatiquement et n\'aura <b>que le côté enfant</b>, sans aucun accès au côté parent.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="g" onclick="shareKid()">📤 Envoyer le lien</button><button class="l" onclick="copyKid()">📋 Copier</button></div></div><div class="card"><div class="title">✅ Validation des missions</div><div class="sub" style="margin:6px 0">Quand c\'est activé, '+esc(N())+' envoie ses missions et c\'est toi qui les valides (onglet Valider). Les Robux sont donnés après ta validation.</div><button class="'+(S.needVal?"g":"l")+'" onclick="togVal()">'+(S.needVal?"✅ Activée":"Désactivée — appuie pour activer")+'</button></div><div class="card"><div class="title">🔔 Notifications</div><div class="sub" style="margin:6px 0">Prévient ce téléphone quand une mission attend ta validation (quand l\'application est ouverte ou en arrière-plan).</div><button class="p" onclick="askNotif()">'+("Notification" in window&&Notification.permission==="granted"?"🔔 Activées":"🔔 Activer")+'</button></div><div class="card center"><button class="l" onclick="chRole()">📱 Changer le rôle de cet appareil</button></div>'
+  +'<div class="card"><div class="title">🔐 Confidentialité</div><div class="sub" style="margin:6px 0">N\'écris jamais d\'informations personnelles (adresse, téléphone, nom de famille, école) dans l\'application. Les données sont enregistrées dans la base Firebase de ton projet.</div><button class="r" onclick="wipeAll()">🗑 Effacer toutes les données de la famille</button></div>'
+  +'<div class="card center"><button class="l" onclick="resetAll()">Changer de famille / configuration</button></div>'
+}
+function saveChild(){const n=$("#cn").value.trim().slice(0,15);if(!n)return fail("Écris un prénom");S.child.name=n;save();toast("✅ Prénom enregistré")}
+function savePin(){const p=$("#np").value.trim();if(!/^\d{4}$/.test(p))return fail("4 chiffres, s'il te plaît");S.pin=hpin(p);save();$("#np").value="";toast("🔒 Code changé")}
+function wipeAll(){if(!confirm("Effacer TOUTES les données de la famille ? C'est définitif."))return;if(!confirm("Vraiment tout effacer ?"))return;ref.delete().then(()=>resetAll()).catch(()=>fail("Impossible d'effacer"))}
+function checkP(){if(hpin($("#pc").value.trim())===S.pin){parentOK=true;ptab="dash";render()}else fail("Code incorrect")}
 function togDay(i){nd=nd.includes(i)?nd.filter(x=>x!==i):nd.concat(i);keepForm()}
 function setDays(a){nd=a;keepForm()}
 function keepForm(){const v=["tn","te","tr"].map(i=>$("#"+i).value);render();["tn","te","tr"].forEach((i,k)=>$("#"+i).value=v[k])}
@@ -558,6 +865,8 @@ function delGift(id){if(confirm("Supprimer ce cadeau ?")){S.gifts=S.gifts.filter
 function undo(id){const x=S.history.find(h=>h.id===id);if(!x||!confirm("Annuler cette validation ?"))return;
   S.robux=Math.max(0,S.robux-x.amount);S.xp=Math.max(0,S.xp-x.amount*10);
   if(S.done[x.date])S.done[x.date]=S.done[x.date].filter(t=>t!==x.taskId);
-  S.history=S.history.filter(h=>h.id!==id);save()}
+  S.history=S.history.filter(h=>h.id!==id);if(S.st&&S.st.tasks>0)S.st.tasks--;if(S.wc&&S.wc.tasks>0)S.wc.tasks--;save()}
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+if(location.hash.indexOf("#k=")===0){if(applyKid(location.hash))history.replaceState(null,"",location.pathname)}
 start();
 </script></body></html>
